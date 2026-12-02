@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem body is a bare call to `Helpers.riesz_brothers_theorem`, i.e. a thin wrapper with identical name and signature that adds no new content over the helper it invokes."
+    "verdict": "strong",
+    "reason": "The submission builds a coherent set of reusable local abstractions (fourierShift, backwardOrbit, wanderingVector, tailSubspace/futureSubspace, spectralMeasure, etc.) that are consistently invoked across many downstream lemmas, and it leans on Mathlib machinery (VectorMeasure.integral, Lp theory, InnerProductSpace.toDual, SignedMeasure/JordanDecomposition, orthonormal_fourier) rather than re-deriving it."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name `riesz_brothers_theorem` ends in `_theorem`, which Mathlib naming convention discourages (names should describe the conclusion, not restate that it is a theorem), and it directly mirrors a private helper name rather than describing the mathematical conclusion (absolute continuity)."
+    "verdict": "strong",
+    "reason": "Helper names (futureSubspace, tailSubspace, wanderingVector/Subspace, unitaryPart, spectralMeasure/Density/Mass, fourierShift, backwardOrbit) are descriptive, consistent with the underlying Wold-decomposition style argument, and used uniformly throughout the file."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring and no docstring on the public theorem explaining the statement or its significance, despite this being the main exported declaration of the file."
+    "reason": "Despite the proof's considerable length and mathematical depth, there are no comments or docstrings anywhere explaining the overall strategy (e.g. the Wold-decomposition/wandering-vector approach to the F. and M. Riesz theorem) or the role of individual lemmas."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is a single, transparent application of an existing lemma with no brittle tactic chains or undocumented defeq tricks, though it offers no insight since all reasoning is deferred to `Helpers`."
+    "verdict": "strong",
+    "reason": "The argument is decomposed into many small, well-targeted lemmas with explicit calc chains and clear reuse of intermediate submodules/operators, showing careful structuring of a nontrivial multi-stage proof; the entry theorem is an appropriately thin forwarding wrapper as allowed by the benchmark interface."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The file is an undocumented, thin restatement of a helper lemma under a nonstandard theorem-suffixed name, providing little independent value."
+    "verdict": "strong",
+    "reason": "The helper file demonstrates substantial, well-organized mathematical reasoning with good naming and reuse, and the thin entry-point wrapper is appropriate per the benchmark interface; the main weakness is a total absence of explanatory comments given the complexity."
   },
-  "summary": "A one-line wrapper around `Helpers.riesz_brothers_theorem` with no docstring and a name that both overstates via '_theorem' suffix and duplicates the helper's identity."
+  "summary": "A mathematically elaborate, well-decomposed proof with strong naming and reuse of both Mathlib and local abstractions, let down only by the complete lack of documentation/comments explaining the overall strategy.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "44777d0593da099ad854e944d1610e8778cd59103a756f451a2b950da2a878d6",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

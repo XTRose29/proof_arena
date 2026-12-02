@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a direct thin wrapper around `Submission.Final.algebraicIndependent_exp_of_algebraic` with identical arguments and conclusion, so the existing declaration can be used directly instead of introducing `lindemann_weierstrass`."
+    "verdict": "strong",
+    "reason": "The submission builds on Mathlib and existing APIs such as `IsIntegral`, `AddMonoidAlgebra`, `MvPolynomial`, and Galois/finiteness results rather than reimplementing them. It also introduces reusable local abstractions (`groupPolynomial`, `orbitProduct`, `balancedOrbit`, and `IntegralSupport`) that are used across subsequent lemmas."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name is a recognizable label for the result and does not overstate the displayed conclusion, though it adds an alternate API name for the same theorem."
+    "verdict": "strong",
+    "reason": "Author-defined helper names are generally descriptive and consistently scoped, e.g. `mapAut_balancedOrbit`, `balancedOrbit_integralSupport`, and `no_relation_of_integral_galois`. Short local names such as `b`, `f`, and `hrel` are confined to proof contexts where their roles are visible."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "This substantive public theorem has no docstring, and the file has no module docstring explaining that it exposes a named corollary or alias."
+    "reason": "The submission contains no explanatory comments or docstrings for its substantial custom constructions and proof pipeline. Names provide some guidance, but complex components such as the orbit-product construction and moment argument are not described in prose."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is a transparent one-line application of the imported theorem and contains no brittle rewriting or undocumented definitional-equality manipulation."
+    "verdict": "strong",
+    "reason": "The proof is decomposed into focused private definitions and lemmas, with the public theorem delegating to a clearly separated algebraic and Galois argument. Intermediate facts are named and reused rather than embedded in one monolithic proof, although `set_option maxHeartbeats 0` makes resource use unrestricted."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code introduces an undocumented public alias that directly duplicates `Submission.Final.algebraicIndependent_exp_of_algebraic`; callers should use the existing theorem."
+    "verdict": "adequate",
+    "reason": "The visible code is well-structured and makes substantial use of appropriate abstractions and library interfaces, but the complete submission lacks documentation for its nontrivial machinery. The unrestricted heartbeat settings are also a visible maintainability concern."
   },
-  "summary": "A clean one-line proof, but it is an undocumented duplicate wrapper of an imported declaration."
+  "summary": "A strongly modular Lean development with clear helper naming and reuse, but little documentation and unrestricted proof-resource limits.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d1d5515085a166469a0912a61859afc0f722dff088203dcaaf4ab8ef0f6c99c",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is an unnecessary public thin wrapper: its entire statement is discharged directly by `Helpers.complementary_polynomial P hP`, which is the observable replacement."
+    "verdict": "strong",
+    "reason": "The submission makes extensive, targeted use of Mathlib polynomial, complex-analysis, topology, and tactic APIs rather than reproving their infrastructure. It also builds reusable local abstractions such as `cayley`, `conjPoly`, `residualReal`, and `uncayley` with supporting lemmas."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "`exists_complementary_polynomial_on_unit_circle` describes the existential conclusion and its unit-circle domain without overstating the result."
+    "verdict": "strong",
+    "reason": "Helper names consistently describe their roles and follow recognizable Lean conventions, including `natDegree_*`, `eval_*`, and `*_le` lemma names. Short local names such as `d`, `g`, and `l` occur only within tightly scoped factorization arguments."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The new public theorem has no docstring, and the file contains no module docstring explaining the exported result."
+    "reason": "The helper file contains no explanatory comments or docstrings for its nontrivial constructions and proof strategy. Definitions such as `cayley`, `residualReal`, and `uncayley` therefore require readers to reconstruct their intended relationship from the implementation and lemmas."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a direct application of the existing helper theorem, with no brittle rewriting, definitional-equality manipulation, or unnecessary intermediate steps."
+    "reason": "The substantive proof is decomposed into focused lemmas for degree bounds, evaluation identities, conjugation, residual nonnegativity, and factor reconstruction before the final theorem applies them. Calculations are generally structured with named intermediate facts and `calc` blocks, while the entry theorem appropriately delegates to the documented helper interface."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof cleanly reuses `Helpers.complementary_polynomial`, the new declaration merely duplicates that existing API and is undocumented."
+    "verdict": "strong",
+    "reason": "Visible code shows a well-factored solution with substantial library reuse and a clear staged architecture leading to a thin required wrapper. The main visible weakness is the absence of prose documentation for a technically dense development."
   },
-  "summary": "Clean one-line reuse, but it should not introduce an undocumented duplicate wrapper."
+  "summary": "A strongly structured and reusable Lean development whose main improvement area is explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6347e92059fae6d3f7fbef301f246ebad27aa53badb5e0ca0009ff743a710942",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

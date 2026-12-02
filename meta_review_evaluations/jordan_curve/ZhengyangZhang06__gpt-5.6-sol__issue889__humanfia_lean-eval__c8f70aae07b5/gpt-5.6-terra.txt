@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The theorem is a thin namespace-level wrapper around the explicitly reused `Transport.jordan_curve_euclidean`; the code makes that dependency clear. No evidence in the supplied source establishes that the wrapper itself is required by consumers or duplicates an already available `Submission.jordan_curve`."
+    "verdict": "strong",
+    "reason": "The submission builds reusable local layers for winding, separation, factorization, components, and transport, then composes them through thin higher-level theorems. Proofs visibly use established APIs such as covering-map lifts, connected-component maps, compactness/boundedness results, and continuous-map combinators rather than rederiving those mechanisms."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "`jordan_curve` names the visible conclusion at an appropriate level, and the theorem is placed in the `Submission` namespace. No notation or misleading strength claims are introduced."
+    "reason": "Helper names are descriptive and consistently scoped by namespaces, e.g. `residual_mul_linearProduct`, `windingAround_eq_of_mem_connectedComponentIn`, and `exists_regularApproximation`. Local names such as `hzeros`, `hderiv`, and `hfactorLog` generally state the role of their accompanying facts."
   },
   "documentation": {
     "verdict": "adequate",
-    "reason": "The file is very small and introduces only a forwarding theorem, so a module docstring is not clearly necessary from the visible code. The public theorem has no docstring, but its name and statement are self-descriptive."
+    "reason": "The code includes useful doc comments for major constructions and key arguments, including winding lifts, residual factors, regular approximation, and the bounded-open extension obstruction. Many supporting theorems, particularly in `Helpers`, are undocumented, so the explanatory coverage is not uniform across the full submission."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a single explicit application of `Transport.jordan_curve_euclidean`, with all arguments supplied directly. It contains no brittle rewrite chain, undocumented definitional-equality manipulation, or unnecessary intermediate steps."
+    "reason": "The proof is decomposed into focused modules and intermediate lemmas, with the entry theorem delegating only after the substantive complex-plane and transport arguments are established. The code makes hypotheses explicit, packages continuity carefully in `C(...)`, and uses named intermediate facts and `calc` blocks to expose proof structure."
   },
   "overall": {
-    "verdict": "adequate",
-    "reason": "This is a clean, minimal forwarding declaration that directly reuses the imported result. Its only visible concern is whether the additional public wrapper is necessary, which cannot be resolved from this snippet alone."
+    "verdict": "strong",
+    "reason": "Visible code presents a well-structured, maintainable proof pipeline from winding theory through complementary-component arguments to the Euclidean transport theorem. The main limitation is uneven documentation of lower-level helpers, not a lack of substantive decomposition or reuse."
   },
-  "summary": "A concise and robust wrapper around the existing transport theorem, with no visible proof-quality or naming issues."
+  "summary": "A strong, modular Lean submission with clear abstractions and proof structure, alongside adequate but uneven helper-level documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "39d4e6a81aec5f7c12bdce39877694c30ae57390effec16b781cbef04abcde42",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

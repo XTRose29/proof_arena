@@ -54,6 +54,7 @@ class EvaluationMetaIn(BaseModel):
 class ComparisonEntityRef(BaseModel):
     kind: Literal["proof"]
     entityId: int
+    sourceHash: str = Field(min_length=64, max_length=64)
 
 
 class PreferenceScoresIn(BaseModel):

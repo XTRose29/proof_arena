@@ -18,7 +18,8 @@ def main() -> None:
         session.close()
     print(
         "Synchronized question sets: "
-        f"{stats['questions']} questions, {stats['proofs']} proofs"
+        f"{stats['questions']} questions, {stats['proofs']} proofs; "
+        f"{stats['incomplete']} withheld because local modules are missing"
     )
 
 

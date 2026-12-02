@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The theorem is assembled from two existing directions in Submission.Helpers with no visible re-derivation, but no search evidence is given to confirm this iff isn't already stated elsewhere in Helpers or Mathlib."
+    "verdict": "strong",
+    "reason": "The submission makes heavy, appropriate use of Mathlib lemmas (Finset.sum sub/add distrib, add_pow, Nat.choose_symm, FiniteMeasure.tendsto_iff_forall_integral_tendsto, isCompact_setOf_finiteMeasure_le_of_compactSpace, etc.) and builds reusable local abstractions (kernel, diff_prod_pow, gridPoint, posCoeff/negCoeff, cubeMonomialBCF, atomicPos/atomicNeg) that are shared across both directions of the proof rather than duplicated."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name 'hausdorff_hildebrandt_schoenberg' names the theorem after mathematicians rather than describing its conclusion (an iff between IsMomentConfiguration and HausdorffBounded), which departs from the Mathlib convention of reading names from the conclusion outward (e.g. isMomentConfiguration_iff_hausdorffBounded)."
+    "verdict": "adequate",
+    "reason": "Most helper names (kernel, diff_momentOf, bernstein_inversion, atomicWeight, cubeMonomialBCF, momentOf_map_cube) are descriptive and consistent with camelCase conventions used throughout, though there is a minor inconsistency such as `multi_choose_diff_coefficient` breaking from the otherwise-standard `multiChoose` naming."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring for this file and no docstring on the exported theorem explaining what IsMomentConfiguration/HausdorffBounded equivalence means."
+    "reason": "Aside from a single doc comment on `kernel`, the large body of helper lemmas in Helpers.lean and Explore.lean (covering Bernstein inversion, compactness/Helly-type arguments, and error estimates) carries no explanatory comments describing the overall proof strategy or the role of each major lemma block."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a clean two-line `constructor; exact ...` combining two already-proved directions, with no brittle chains, defeq tricks, or unexplained tactics."
+    "reason": "The proof is decomposed into many small, well-scoped lemmas with explicit calc chains for both algebraic identities (Bernstein kernel sums, alternating binomial identities) and analytic steps (integrability, compactness, convergence), giving a traceable and maintainable structure across both directions of the iff."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof itself is fine and reuse is plausible, but the file lacks any documentation and uses a non-descriptive, mathematician-named theorem name instead of a conclusion-based Mathlib-style name."
+    "verdict": "adequate",
+    "reason": "Strong reuse and a well-decomposed, clearly structured proof are undercut by a near-total absence of explanatory documentation for a multi-stage argument (Bernstein approximation plus a Helly-style compactness/ultrafilter construction), and a small naming inconsistency."
   },
-  "summary": "A short, structurally sound proof let down by missing documentation and a non-standard, authorship-based theorem name."
+  "summary": "A mathematically elaborate, well-decomposed and library-reusing submission whose main weakness is the lack of explanatory comments guiding a reader through its nontrivial multi-stage strategy.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "3fe3876c9149966aa152172e5d6d53d9c770341f0cb5395589981fe32b7217ef",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

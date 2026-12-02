@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "`lidskii_last` is a thin public wrapper whose entire proof is `exact Helpers.lidskii_last_proof hA hB`; the helper is the directly located replacement, usable as `Helpers.lidskii_last_proof hA hB`. The source shows no added specialization, altered statement, or other API value beyond renaming it."
+    "verdict": "strong",
+    "reason": "The helpers build on relevant Mathlib interfaces such as `IsSymmetric.eigenvectorBasis`, positivity and trace lemmas, `Finset` sum lemmas, and matrix rank-one constructions. The local abstractions `rankOne`, `diagPart`, `offPart`, and the decomposition index are reused across the final argument rather than re-derived."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name `lidskii_last` does not describe the stated entrywise-norm inequality, and the ordinal word `last` has no meaning visible from the declaration. A conclusion-oriented name would make the exported theorem easier to discover."
+    "verdict": "strong",
+    "reason": "Author-defined names are generally descriptive and consistent, including `eigenvalues₀_mono`, `sum_abs_eigenvalues₀_add_rankOne_le`, `decompCoeff`, and `decomp_cost_eq_entrywise`. Short local hypothesis names such as `hpos`, `hquad`, and `hbound` are used in tightly scoped contexts."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The public theorem `lidskii_last` has no docstring. The file also contains no module docstring explaining why this exported wrapper is provided."
+    "verdict": "adequate",
+    "reason": "The helper module has a concise module-level comment describing its spectral and rank-one focus. Individual nontrivial constructions and lemmas, especially the decomposition machinery, have no explanatory comments or docstrings."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a single explicit application of `Helpers.lidskii_last_proof` and contains no brittle rewrite chains, undocumented definitional-equality manipulation, or unnecessary intermediate steps."
+    "reason": "The proof is decomposed into reusable spectral monotonicity, rank-one perturbation, triangle, and explicit matrix-decomposition lemmas before the entry theorem delegates to `lidskii_last_proof`. Calculational blocks, named intermediate facts, and local definitions make the long argument traceable, although a few broad tactics such as `all_goals module` are comparatively opaque."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof script is concise, the declaration appears to duplicate an existing helper under a less descriptive public name and lacks documentation."
+    "verdict": "strong",
+    "reason": "The visible submission provides a substantial, structured helper development and a thin required entry wrapper, with coherent abstractions reused through the final bound. Documentation is lighter than the proof's complexity, but the code organization and proof decomposition are strong."
   },
-  "summary": "A clean forwarding proof, but it should justify or remove the wrapper, use a descriptive name, and document the public result."
+  "summary": "A well-structured helper-based proof with strong local abstractions and library use, but limited explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "9488354ed2df5630ee77dd152dc23428de0cb84acdcc7f0ab7a9c9c1d18eb5c5",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

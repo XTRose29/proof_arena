@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem is a concise equivalence assembled directly from the existing directional results `test_diff_nonneg_of_positive` and `test_positive_of_diff`, rather than reproving their content."
+    "reason": "The submission builds its argument from many focused Mathlib and dependency lemmas, including finite-product/sum identities, measure-theoretic compactness and convergence results, and polynomial APIs. It also introduces local abstractions such as `testMoment`, `testBasis`, and `testApprox` that are reused across later lemmas."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "`hausdorff_positivity` is a plausible descriptive name for the displayed characterization, though the code provides no nearby naming context or documentation to establish terminology."
+    "verdict": "needs_work",
+    "reason": "Nearly every author-defined declaration is prefixed `test`, including substantive constructions such as `testApprox`, `testClamp`, and `test_exists_measure_clamped`. This makes the helper API less descriptive and harder to navigate despite otherwise consistent naming."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The public theorem has no docstring, and the source contains no module docstring explaining the purpose of this substantive addition."
+    "reason": "The complete submission contains no explanatory comments or docstrings for its nontrivial constructions or proof phases. Names and theorem statements provide some local context, but the long measure-approximation argument is not documented."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a transparent two-direction constructor using one existing theorem per direction, with no brittle rewriting, definitional-equality manipulation, or duplicated reasoning."
+    "verdict": "adequate",
+    "reason": "The proof is decomposed into many small lemmas covering polynomial expansions, weights, approximation measures, convergence, and the final implications, rather than placing all reasoning in the entry theorem. However, several proofs are long and tactic-sensitive, and the file-wide `set_option maxHeartbeats 800000` is a visible maintainability concern."
   },
   "overall": {
     "verdict": "adequate",
-    "reason": "The implementation is concise and reuses the available API effectively, but its public declaration lacks documentation."
+    "reason": "The submission presents substantial visible helper reasoning and a clean thin entry wrapper, with good local decomposition and library use. Its generic helper naming, lack of documentation, and globally increased heartbeat limit prevent a stronger assessment."
   },
-  "summary": "A clean wrapper theorem built from existing implications, but it should be documented."
+  "summary": "A well-decomposed and library-oriented proof bundle whose maintainability would improve with descriptive names, documentation, and less global resource tuning.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "fb80a20fc800ee439044fa96768c6334bfbb00d8d773535fe246efb789bb4119",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

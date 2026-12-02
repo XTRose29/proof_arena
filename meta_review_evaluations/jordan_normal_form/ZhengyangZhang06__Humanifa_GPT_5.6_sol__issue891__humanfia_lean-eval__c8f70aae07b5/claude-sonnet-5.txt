@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The theorem simply delegates to Helpers.jordanChainBasis, reusing an existing development rather than re-proving it, which matches the intended pattern of separating computation into Helpers."
+    "verdict": "strong",
+    "reason": "The proof leans heavily on Mathlib primitives (DirectSum.IsInternal, collectedBasis, finBasis, mkQ, Fintype.linearIndependent_iff, LinearIndependent.sumElim_of_quotient, etc.) rather than re-deriving standard linear algebra facts, and builds local abstractions (NilpotentChainBasis, sigma/equiv helpers) that are reused across the induction and the final assembly."
   },
   "naming": {
     "verdict": "adequate",
-    "reason": "`jordan_normal_form` names the mathematical result (existence of a Jordan chain basis) and follows standard terminology, though it could more explicitly reflect the existence/nonemptiness nature of the conclusion."
+    "reason": "Most helper names (NilpotentChainBasis, nilpotentChainBasisOfPowEqZero, jordanChainBasis, lastIndex, topCoord_apply_eq_zero) are descriptive, but some local lets (b, c, g, z, A, Q, I, Rng) are very terse single-letter names that reduce readability in a long proof, even though they are locally scoped."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring explaining the file's purpose and no docstring on the public theorem `jordan_normal_form` describing what it asserts."
+    "reason": "Only the top-level structure and two public theorems carry a one-line doc comment; the large body of private lemmas, equivs, and the intricate induction/assembly steps have no explanatory comments despite substantial nontrivial bookkeeping (index equivalences, chain extension, eigenspace decomposition)."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is a single trivial application of an existing helper with no brittle chains, `change`/`show`, or undocumented defeq tricks visible in this file."
+    "verdict": "strong",
+    "reason": "The proof is decomposed into well-scoped private lemmas and equivs (sigmaFinSuccEquiv, extendChainIndexEquiv, topCoord_apply_eq_zero, top_quotient_linearIndependent) that are each used for a clear sub-goal, and the induction in nilpotentChainBasisOfPowEqZero cleanly separates the nilpotent chain construction from the final eigenspace assembly in jordanChainBasis, showing genuine structural reasoning rather than ad hoc tactic spam."
   },
   "overall": {
-    "verdict": "adequate",
-    "reason": "The code is a clean, minimal wrapper reusing an existing helper, but it lacks any documentation for a public theorem and module."
+    "verdict": "strong",
+    "reason": "The submission shows substantial, well-organized mathematical reasoning with good reuse of Mathlib and sensible decomposition into helper lemmas, with the entry theorem being a thin, interface-compliant wrapper; the main weakness is sparse in-proof documentation for the nontrivial helper machinery."
   },
-  "summary": "A concise, correctly delegating theorem statement that would benefit from a module and theorem docstring."
+  "summary": "A mathematically substantial, well-decomposed proof with strong library reuse and a thin compliant entry point, let down mainly by minimal documentation of the intricate helper constructions.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d91c035f3c2719322718fd2f9e539fa6bcba9b6488895615ca4c570d74940af",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

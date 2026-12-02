@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "adequate",
-    "reason": "The theorem is a direct forwarding wrapper around `Submission.Helpers.oppenheim_general`; the source makes the dependency explicit. No evidence in the supplied code establishes whether this public alias has independent consumers or is an unnecessary duplicate."
+    "reason": "The submission uses available matrix/PSD interfaces such as `hA.hadamard`, `submatrix`, spectral-theorem methods, and determinant lemmas, while also factoring the induction into Schur-complement helpers. Some local helpers, such as `hadamard_isHermitian`, are not subsequently used, so the abstraction set is not fully focused."
   },
   "naming": {
-    "verdict": "strong",
-    "reason": "`oppenheim_inequality` describes the stated determinant inequality and is placed in the `Submission` namespace. No new notation is introduced."
+    "verdict": "adequate",
+    "reason": "Most author-chosen helper names clearly describe their roles, including `schurCompl_posSemidef`, `psd_zero_diag_det_zero`, and `det_le_det_of_posSemidef`. Several local names are terse (`hSA`, `hBsub`, `h_det_Q`) but remain understandable from nearby code."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The new public theorem has no docstring. The file fragment also contains no module docstring describing the material it provides."
+    "reason": "The helper file has useful section-style comments explaining the intended proof structure. However, some comments do not match the visible code or assumptions: `oppenheim_general` says it reduces to `n = 1` while it reindexes to `Fin (Fintype.card n)`, and `det_le_det_of_posSemidef` describes `A` as strictly positive definite although its hypothesis is only `A.PosSemidef`."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a single direct application of the existing helper theorem, with no brittle rewriting, definitional-equality manipulation, or duplicated proof steps."
+    "verdict": "needs_work",
+    "reason": "The overall decomposition through zero-pivot cases, Schur complements, and induction is clear, but several proofs are highly tactic-dense, with broad `simp_all`, `aesop`, and long algebraic blocks that are difficult to audit or maintain. There is also visible dead local material, such as `hSAB_sub_herm`, which is introduced but never used."
   },
   "overall": {
     "verdict": "adequate",
-    "reason": "The implementation is concise and clearly reuses an existing result, but the exposed public theorem and file lack documentation; the wrapper's necessity is not demonstrated by the supplied source."
+    "reason": "The submission presents a substantial, structured helper proof and a thin benchmark-facing forwarding theorem. Its maintainability is reduced by dense automation, unused declarations, and documentation that occasionally diverges from the code."
   },
-  "summary": "A minimal, readable wrapper proof, but public documentation is missing and the value of the extra alias is unclear from the code."
+  "summary": "A well-structured Schur-complement approach with useful decomposition, but the implementation would benefit from tighter proofs, removal of unused material, and more accurate comments.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2706d62a6b81fe46ed9f98517871c3e186f4911b434f50b960dd3b82cbe1d275",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

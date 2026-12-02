@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The sole public theorem is a thin wrapper around `Submission.Helpers.exists_complementary_core P hP` with the same arguments and elaborated conclusion. Unless this wrapper has a documented API purpose, callers can use `Submission.Helpers.exists_complementary_core` directly."
+    "verdict": "adequate",
+    "reason": "The submission uses Mathlib results throughout and factors major ideas into helper modules such as `Multiset.halving` and `coeff_norm_le_of_eval_norm_le`. However, `conjReverse` and `conjReverse'` have identical definitions in separate files, and the degree-induction case split is substantially repeated."
   },
   "naming": {
-    "verdict": "strong",
-    "reason": "The name describes the existential conclusion and its `Circle`-restricted setting, without overstating uniqueness or equivalence."
+    "verdict": "adequate",
+    "reason": "Most author-chosen names, including `defectPoly`, `fejer_riesz_strict_core`, and `exists_complementary_X_mul`, clearly identify their roles. The parallel names `conjReverse` and `conjReverse'` are less clear because they denote the same visible definition."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The source has no module docstring, and the public theorem has no docstring explaining the complementary-polynomial result or why this exported wrapper is needed."
+    "verdict": "strong",
+    "reason": "The helper files contain section headers and explanatory comments describing the strict case, spectral factorization, multiset halving, and the limiting argument. Comments also explain several nontrivial local proof steps rather than only restating declarations."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a direct invocation of an existing helper and contains no brittle rewrite chain, undocumented definitional-equality manipulation, or unnecessary intermediate steps."
+    "verdict": "needs_work",
+    "reason": "The solution has useful decomposition, but many proofs are very long and rely heavily on broad automation such as `simp_all`, `aesop`, `grind`, and repeated nested local facts with the same names. Several `exact?` tactic invocations also leave key proof steps less explicit and make the code harder to review and maintain from the source alone."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof is concise and robust, the file exports an undocumented thin wrapper of an existing helper and lacks the requested documentation."
+    "verdict": "adequate",
+    "reason": "The submission presents a substantial modular proof structure with documented intermediate results and a thin entry-point wrapper. Its maintainability is reduced by duplicated definitions and inductions and by dense, automation-heavy proof scripts."
   },
-  "summary": "A clean one-line proof, but the public wrapper should be justified or removed and documented."
+  "summary": "Well-structured and documented overall, but the internal proofs are overly dense and contain visible duplication.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "416defee0f1be5fa9de62d53ec97ece2f493483d315e9c7e07c1933111c80956",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

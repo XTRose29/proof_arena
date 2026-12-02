@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The sole declaration is a thin wrapper: its statement is identical to the invoked `Helpers.riesz_brothers_theorem μ hμ`, so callers can use that existing theorem directly."
+    "verdict": "strong",
+    "reason": "The submission extensively builds on existing interfaces such as `Lp`, `Submodule.topologicalClosure_minimal`, orthogonal projections, continuous linear maps, and measure-theoretic absolute-continuity lemmas. It also introduces reusable local constructions (`fourierShift`, `futureSubspace`, `wanderingSubspace`, and `spectralMeasure`) rather than repeatedly expanding their definitions."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name describes the stated result and uses conventional theorem-style naming; no new notation is introduced."
+    "verdict": "strong",
+    "reason": "Helper names consistently describe their roles, including `fourierShift_coeFn`, `unitaryPart_eq_bot_of_positive_coefficients`, and `measure_absolutelyContinuous_haar_of_wandering`. Local names such as `hspan`, `hP_closed`, and `hiterate` are scoped to short proof contexts and track the proof structure."
   },
   "documentation": {
-    "verdict": "adequate",
-    "reason": "This is a very small wrapper-only file, and the source introduces no substantive new definition requiring separate documentation."
+    "verdict": "needs_work",
+    "reason": "Aside from file separators, the submission contains no explanatory comments or docstrings for the substantial sequence of constructions and reductions. The long development would be easier to navigate with brief documentation of the main strategy and the purpose of central subspaces."
   },
   "proof_quality": {
     "verdict": "adequate",
-    "reason": "The proof is a direct application of the existing helper theorem, with no brittle rewriting, definitional-equality manipulation, or unnecessary proof scaffolding."
+    "reason": "The proof is decomposed into many focused lemmas and the entry theorem is a thin forwarding wrapper, while the helper theorem has a clear staged structure from variation finiteness through Fourier and wandering-subspace arguments. Some closely parallel closure/invariance arguments for `futureSubspace` and `wanderingSubspace` are repeated rather than abstracted, which increases maintenance burden."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the wrapper is concise and readable, it duplicates the existing `Helpers.riesz_brothers_theorem` API without adding visible specialization or behavior."
+    "verdict": "strong",
+    "reason": "The visible code presents a substantial, well-structured helper development with effective use of Lean and Mathlib abstractions, culminating in a concise required entry point. Its main weakness is the absence of documentation and a small amount of repeated proof structure."
   },
-  "summary": "Remove the redundant wrapper or justify a distinct public API need for it."
+  "summary": "A strong, modular Lean development with good abstraction and library reuse, but little explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "44777d0593da099ad854e944d1610e8778cd59103a756f451a2b950da2a878d6",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

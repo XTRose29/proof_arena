@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The public theorem is a direct thin wrapper around the already available `Helpers.not_H1_closedComplemented`, with an identical conclusion and proof `exact Helpers.not_H1_closedComplemented`. Call the helper directly or justify why the `Submission`-namespace alias is needed."
+    "verdict": "strong",
+    "reason": "The submission consistently builds on available abstractions and lemmas, including `Lp.compMeasurePreservingₗᵢ`, measure-preservation results, `fourierCoeff_*` lemmas, `integral_integral_swap`, and finite-sum lemmas. It also introduces useful local abstractions such as `rotate`, `sawFunctional`, `averagedFunctional`, and `ambientProjection` rather than repeatedly expanding them."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "`H1_not_closedComplemented` accurately states the negated `H1.ClosedComplemented` conclusion and does not overstate the result."
+    "reason": "Author-defined helper names generally describe their roles and follow a consistent style, e.g. `continuous_rotate_neg`, `averagedProjection_mode_of_pos`, and `norm_averagedProjection_testKernel`. The short names `p`, `A`, and `a0` are confined to local proof contexts."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The public theorem has no docstring. The file is small, but the exported declaration still lacks documentation of what fact it exposes."
+    "verdict": "adequate",
+    "reason": "The comments for `rotate`, `sawtooth`, `sawFunctional`, and `averagedFunctional` usefully explain the main constructions. Most of the many supporting Fourier, Fejér-kernel, and growth lemmas have no prose documentation, so the high-level proof structure must largely be inferred from names and code."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a clear one-line application of the existing helper and contains no brittle rewriting, undocumented definitional-equality manipulation, or unnecessary intermediate steps."
+    "reason": "The proof is decomposed into focused lemmas for continuity, integrability, Fourier identities, kernel estimates, and the final contradiction, with explicit hypotheses and intermediate bounds. Some norm-bound arguments are repeated between definitions and later lemmas, but the repeated code remains localized and readable."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof and name are clean, the declaration duplicates `Helpers.not_H1_closedComplemented` as a public wrapper and is undocumented."
+    "verdict": "strong",
+    "reason": "The entry theorem is a thin required forwarding wrapper, while the helper module provides a substantial, clearly staged proof using local constructions and library results. Visible code shows careful handling of almost-everywhere equalities, integrability, finite sums, and norm estimates."
   },
-  "summary": "Clean one-line proof, but the exported theorem appears to be an unnecessary undocumented alias of an existing helper."
+  "summary": "A well-structured helper-driven submission with strong library reuse and clear decomposition; documentation is useful but sparse for many technical intermediate lemmas.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "cc5807297470b977e3717809f48b60addd9b06052f108fe7901abc693a036a08",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

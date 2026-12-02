@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The code efficiently reuses an existing helper lemma (`Helpers.exists_multiply_recurrent_of_continuous`) rather than duplicating the recurrence logic."
+    "verdict": "strong",
+    "reason": "The submission effectively builds upon Mathlib's topology and filter libraries, smoothly employing Zorn's lemma (`zorn_superset`) for minimal invariant sets and Baire's Category Theorem (`dense_iInter_of_isOpen`) for the recurrence point."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The theorem name `furstenberg_topological_recurrence` correctly and clearly identifies the standard mathematical result being formalized."
+    "verdict": "strong",
+    "reason": "Names are highly descriptive and appropriately follow Lean 4 conventions (e.g., `exists_minimal_closed_invariant`, `approxReturn`, `dense_approxReturn`)."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file is missing a module docstring, and the main public theorem is completely undocumented."
+    "verdict": "adequate",
+    "reason": "The top-level helper theorem has a clear docstring, but intermediate abstractions like `approxReturn` and complex combinatorial proofs are lacking explanatory comments or docstrings."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a concise and robust one-liner that effectively uses `simpa only` to apply the continuous function helper lemma."
+    "reason": "The proof is exceptionally well-architected. It cleanly decouples finding a minimal invariant set, showing orbits are dense, demonstrating the recurrence sets are open/dense, and applying Baire category arguments."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "While the proof and naming are well-executed, the complete lack of documentation for the file and main theorem needs to be addressed."
+    "verdict": "strong",
+    "reason": "A high-quality, rigorously structured submission that models standard topological dynamics theory via a well-chosen sequence of robust, isolated lemmas."
   },
-  "summary": "Robust and concise proof that relies on a helper lemma, but requires module and theorem docstrings."
+  "summary": "A beautifully decomposed topological dynamics proof utilizing minimal invariant subsets, combinatorial recurrence, and the Baire Category Theorem.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6adcd484d802ca9fb3bd872444b3b7e24d3e7a49f77ec58322efd84f94a3d7f4",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

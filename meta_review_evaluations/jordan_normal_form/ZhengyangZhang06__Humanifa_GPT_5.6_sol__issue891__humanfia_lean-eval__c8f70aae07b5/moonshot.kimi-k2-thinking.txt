@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "adequate",
-    "reason": "Proof appropriately delegates to a helper lemma, avoiding duplication in the visible code."
+    "reason": "Uses relevant library lemmas for linear algebra and direct sums, but creates many custom fin/sigma type equivalences that could potentially leverage existing library tools more effectively."
   },
   "naming": {
-    "verdict": "strong",
-    "reason": "Name uses standard terminology and matches the conclusion's strength."
+    "verdict": "adequate",
+    "reason": "Core structures like NilpotentChainBasis are clearly named, but many local variables in long proofs (c, g, Old, Ext) are terse and could be more descriptive for maintainability."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "Public theorem `jordan_normal_form` lacks a required docstring."
+    "reason": "Only a few top-level docstrings exist. The complex chain basis construction lacks documentation explaining the overall proof strategy, making the dense, monolithic proofs difficult to follow."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "Proof is concise, robust, and directly applies a helper lemma."
+    "verdict": "needs_work",
+    "reason": "The nilpotent chain basis induction is a massive, hard-to-review monolith with many nested subproofs. While it uses local 'have' statements, the proof would benefit from significant decomposition into separate lemmas for clarity and robustness."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Missing documentation for the main theorem is a blocking issue."
+    "verdict": "adequate",
+    "reason": "The submission is complete and uses appropriate library components, but the poor documentation and monolithic proof structure hinder reviewability and maintainability despite technical correctness."
   },
-  "summary": "Missing documentation for major theorem."
+  "summary": "Complete solution with adequate library reuse, but hampered by sparse documentation and overly monolithic proofs that are difficult to review.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d91c035f3c2719322718fd2f9e539fa6bcba9b6488895615ca4c570d74940af",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

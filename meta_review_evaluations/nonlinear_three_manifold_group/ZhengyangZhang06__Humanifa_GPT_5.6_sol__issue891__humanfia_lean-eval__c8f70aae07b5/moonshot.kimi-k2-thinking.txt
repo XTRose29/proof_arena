@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "Proof directly reuses existing lemmas from imported files, but we cannot verify if the theorem statement itself duplicates existing material without full codebase context."
+    "verdict": "strong",
+    "reason": "Extensive and appropriate use of Mathlib for topology, group actions, and linear algebra. The modular helper design avoids duplication and provides clear abstractions like DoubleQuaternionManifoldCertificate and Supported paths."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "Theorem name `nonlinear_three_manifold_group` clearly describes its conclusion using standard Mathlib terminology and does not overstate."
+    "reason": "Identifiers are descriptive and consistent (e.g., centralInvolution, map_centralInvolution_eq_negOne, factorInclusion, collarFlip), following Lean conventions. Internal names are brief but clear in context."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "Missing module docstring for this substantive file and no docstring on the public theorem explaining its purpose."
+    "verdict": "strong",
+    "reason": "Each file begins with an explanatory docstring. Key definitions and theorems have clear documentation. The intent and purpose of major constructions are well-explained without verbosity."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "Proof is a single robust `exact` application without brittle chains, undocumented definitional equality, or unnecessary steps."
+    "reason": "Proofs are cleanly decomposed using refine, have, and explicit intermediate lemmas. The core linear-algebraic argument is traceable. Topological constructions use standard patterns, and homotopies are explicit. Tactics like linear_combination and nlinarith are used effectively."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Core proof is solid and well-named, but documentation requirements are not met."
+    "verdict": "strong",
+    "reason": "The submission demonstrates sophisticated reasoning across algebra, topology, and manifold theory. The structure is highly modular with clear delegation, robust proofs, and strong library integration, resulting in an elegant top-level theorem."
   },
-  "summary": "Missing module and theorem docstrings; otherwise concise and well-structured."
+  "summary": "A sophisticated solution that demonstrates strong reuse of library lemmas, clear modular decomposition, descriptive naming, and robust proofs, successfully encapsulating a complex topological and algebraic argument.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "b22f22f8a15402056024e4c427f596524514d682c5678ff4fab46da9e1af858a",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

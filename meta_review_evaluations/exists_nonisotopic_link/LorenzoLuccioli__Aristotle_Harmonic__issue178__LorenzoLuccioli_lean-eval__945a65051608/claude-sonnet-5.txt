@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem is assembled directly from existing helper declarations (theUnlink, theHopfLink, unlink_not_isotopic_hopf) with no re-derivation or thin wrapping visible in this file."
+    "reason": "The proof leans heavily on Mathlib's covering-space lifting theorem, Circle.exp API, EuclideanSpace lemmas, and standard continuity/retraction lemmas rather than reinventing them, and factors the core topological argument into a reusable no_degree_one_extension lemma."
   },
   "naming": {
     "verdict": "adequate",
-    "reason": "exists_nonisotopic_link follows the standard Mathlib exists_ prefix convention and accurately describes the ∃ L₁ L₂, ¬Isotopic conclusion without overclaiming uniqueness or additional structure."
+    "reason": "Most helper names (circleXY, hopfCircle, projToC, diskRetract, constructF, no_degree_one_extension) are descriptive and consistent, though a few names like h_deriv being reused for multiple distinct hypotheses within the same proof reduce clarity."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file has no module docstring explaining its purpose and the theorem itself is undocumented, despite being a substantive top-level result."
+    "verdict": "adequate",
+    "reason": "There is a substantial high-level comment block explaining the covering-space argument and docstrings on several key definitions/lemmas, but many of the dense tactic-heavy proofs (e.g. circleXY_immersion, hopfCircle_immersion) have no inline explanation of the nontrivial derivative/norm manipulations."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a single, transparent anonymous-constructor term directly citing the three relevant facts, with no brittle rewriting, defeq tricks, or unjustified tactics."
+    "verdict": "needs_work",
+    "reason": "The overall decomposition into curve/knot lemmas and a topological core (projection, disk retraction, covering map lift) is a reasonable and non-trivial structure, but many individual proofs are long, opaque combinator chains (nested convert/simp_all/nlinarith with little structure) that are hard to verify or maintain by inspection."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof and reuse of helpers are clean, but the complete absence of documentation on a substantive file/theorem is a clear rubric violation."
+    "verdict": "adequate",
+    "reason": "The submission builds genuine, non-trivial topological machinery (covering space lifting, disk retraction, projection map) to prove the required non-isotopy result, with good reuse of Mathlib and a documented high-level strategy, but the low-level proofs are dense and difficult to audit for correctness from the code alone."
   },
-  "summary": "A concise, well-composed existence proof let down entirely by missing module and theorem documentation."
+  "summary": "A substantive, well-structured topological argument with good library reuse and reasonable naming, but the dense, tactic-heavy low-level proofs and sparse inline commentary make the submission harder to independently verify.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "3fa69100055a5a0c4d3f5b87ef1aa4b0ef40d206cb37b81b60855cd63c49ca8a",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

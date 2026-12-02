@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The new public theorem is a thin `↔` wrapper whose two directions are exactly discharged by the imported `Helpers.Forward.tm2_of_computable` and `Helpers.Machine.computable_of_tm2`. The code does not show a consumer or additional abstraction that justifies adding this parallel API rather than using those existing directional lemmas."
+    "verdict": "strong",
+    "reason": "The submission builds on Mathlib interfaces and lemmas throughout, including `Primrec` combinators, `StateTransition` iteration/evaluation results, and `PartrecToTM2` machinery. It also factors the two directions into dedicated helper modules rather than duplicating them at the entry theorem."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name identifies an equivalence theorem and is consistent with the theorem's `↔` conclusion. No new notation or mechanically unconventional casing is introduced."
+    "verdict": "strong",
+    "reason": "Author-defined names such as `packedStep`, `unpack_runStmt`, `partialOutput`, `wrapEvalCfg`, and `total_reaches` describe their roles clearly and are consistently scoped under `Machine` and `Forward`. Short local names are generally confined to proof blocks."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "There is no module docstring and the public theorem `turing_recursive_equiv` has no docstring. The source provides no documentation of the equivalence or its intended role."
+    "verdict": "adequate",
+    "reason": "There is a useful docstring for the nontrivial finite symbol encoding, and module/namespace structure makes the two constructions identifiable. Most private definitions and proof phases, however, are undocumented despite the substantial amount of custom machinery."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is short, direct, and uses the two imported directional results explicitly. It contains no undocumented `change`/`show`, unfolding-dependent `simpa`, or long rewrite chain."
+    "reason": "The proof is decomposed into focused private definitions and lemmas: finite coding and primitive recursiveness, simulation correctness via `unpack`, and the forward wrapper machine with separate input/evaluation/output reachability proofs. The entry theorem is a clear, thin composition of the two substantive helper results."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof itself is clear, the declaration appears to be an unnecessary public packaging of two already imported lemmas and lacks documentation."
+    "verdict": "strong",
+    "reason": "Visible code shows a well-structured, self-contained construction for both implications, with extensive intermediate invariants and explicit transitions between representations. Documentation is lighter than the proof complexity warrants, but the organization and proof decomposition remain strong."
   },
-  "summary": "A concise proof built from existing lemmas, but the added wrapper and its public API are undocumented and need justification."
+  "summary": "A strongly structured two-direction Lean submission with effective abstraction and simulation lemmas; additional high-level documentation would improve navigability.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "bf6385632bba5b8d2239f8d6f17e7d5f33f6c7421c2f19b94748bced0de8667b",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

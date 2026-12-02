@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a thin wrapper that just renames Submission.Helpers.oppenheim_general with no added generality or new content, which the rubric explicitly flags as unnecessary duplication via thin wrappers."
+    "verdict": "strong",
+    "reason": "The submission builds a coherent library of local abstractions (schurCompl, hadamard_posSemidef, det_eq_mul_det_schurCompl, schurCompl_hadamard_le, det_le_det_of_posSemidef) that are reused across the induction step, avoiding duplicated reasoning, and it calls into Mathlib results such as spectral_theorem, det_mul, det_of_upperTriangular, and the Hadamard PSD lemma (hA.hadamard hB)."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "oppenheim_inequality accurately describes the conclusion (a determinant inequality) and is consistent with the underlying oppenheim_general it wraps."
+    "verdict": "strong",
+    "reason": "Helper names (schurCompl, hadamard_isHermitian, hadamard_posSemidef, psd_zero_diag_zero_row, schurCompl_hadamard_diff, det_le_det_of_posSemidef, oppenheim_fin, oppenheim_general) are descriptive, consistent snake_case, and clearly convey each lemma's role."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file has no module docstring explaining its purpose, and the public theorem oppenheim_inequality itself has no docstring despite being the main exported result."
+    "verdict": "adequate",
+    "reason": "Nearly every lemma has a short preceding comment describing its purpose, and some proofs include inline step comments (e.g. in det_le_det_of_posSemidef and schurCompl_posSemidef), but many comments are terse one-liners rather than doc-strings, and some proof steps (e.g. the heavy simp/aesop blocks) are left unexplained."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a single direct application of an existing helper lemma with no brittle rewriting, defeq tricks, or unnecessary length."
+    "verdict": "adequate",
+    "reason": "The overall structure (Schur complement reduction, induction on Fin n, general Fintype transfer) is well decomposed and mathematically organized, but many individual proofs rely on dense, automation-heavy tactic chains (simp +decide, aesop, nlinarith, convert ... using 1) that are hard to audit line-by-line, and there are stray blank lines suggesting leftover/unedited proof scaffolding."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The core issues are the undocumented file/theorem and the unmotivated thin-wrapper duplication of an existing helper lemma."
+    "verdict": "adequate",
+    "reason": "The submission shows a genuinely substantive, well-decomposed proof with good naming and reasonable local reuse, but proof robustness/readability is hampered by heavy automation and terse documentation in several non-trivial steps."
   },
-  "summary": "A trivially correct but undocumented thin wrapper around Submission.Helpers.oppenheim_general that duplicates existing material rather than adding new content."
+  "summary": "A structurally sound and well-organized Oppenheim inequality proof with good lemma decomposition and naming, though individual proofs lean heavily on dense automation that limits transparency and maintainability.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2706d62a6b81fe46ed9f98517871c3e186f4911b434f50b960dd3b82cbe1d275",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

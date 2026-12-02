@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The declaration is a thin equality-hypothesis wrapper around `BurnsideCharacter.isSolvable_of_card_dvd_prime_pow_mul_prime_pow`: its entire proof applies that theorem and rewrites `hcard`. Unless this exact equality-form convenience lemma has established consumers, callers can use the existing theorem directly after rewriting."
+    "verdict": "adequate",
+    "reason": "The submission makes extensive, targeted use of Mathlib results such as splitting-field, character, semisimplicity, Sylow, and trace lemmas. However, the eigenvalue-to-`μ ^ n = 1` argument is written twice in `character_lift` (`root_mem` and `root_pow`) rather than factored into a local helper."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name states the `IsSolvable` conclusion and the cardinality condition in a readable way. No new notation is introduced."
+    "verdict": "strong",
+    "reason": "Author-defined names are descriptive and consistently reflect their roles, including `conjugacyClassFinset`, `block_classSum_trace_relation`, and `exists_nonidentity_classSize_prime_pow`. The names distinguish constructions, intermediate trace facts, and final solvability results clearly."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The supplied substantive source has no module docstring, and the public theorem has no docstring describing the equality-cardinality specialization it provides."
+    "reason": "Beyond file separators, the submission contains no explanatory comments or docstrings for its substantial constructions and long proof pipeline. Names provide some orientation, but the motivation for major components such as the character lift and block decomposition is not documented."
   },
   "proof_quality": {
-    "verdict": "needs_work",
-    "reason": "The proof is short and directly reuses the imported Burnside result, but `_hpq` is a redundant hypothesis: it is not used by the proof and the applied theorem is invoked only with `hp` and `hq`."
+    "verdict": "adequate",
+    "reason": "The proof is decomposed into many focused helper theorems and generally uses named intermediate facts and structured `calc` blocks. Some arguments are nevertheless very long, and visible repetition—especially the root-power derivation—makes parts of the development less maintainable."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code is concise, but it adds an undocumented thin wrapper and retains an unused distinctness assumption."
+    "verdict": "adequate",
+    "reason": "This is a substantial, well-structured helper development whose entry theorem delegates appropriately to the supplied result. Strong naming and decomposition are offset by absent documentation and a few visibly repeated proof patterns."
   },
-  "summary": "A small wrapper around an existing Burnside theorem; document or justify it and remove the unused hypothesis."
+  "summary": "A substantial and clearly named proof development with effective library use, but limited prose guidance and some avoidable repetition.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "a3397ee0fef0f74d55a6189a31f49c470994d4a9e09230520f1f481459ca0edf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

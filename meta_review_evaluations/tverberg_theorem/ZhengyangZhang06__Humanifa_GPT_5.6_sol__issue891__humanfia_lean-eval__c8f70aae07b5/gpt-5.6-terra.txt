@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The proof directly reuses `tverberg_succ` for the successor case rather than reproving the Tverberg result. The added theorem supplies the general-`r` wrapper and discharges the impossible zero case from `hr`."
+    "reason": "The submission builds the result from a substantial local `colorful_caratheodory` abstraction and then reuses it in `tverberg_succ`. Both proofs also consistently use existing structural lemmas such as convex-hull, compactness, affine-combination, and finite-sum APIs rather than reproving their infrastructure."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "`tverberg_theorem` accurately describes the result established by the declaration, and its namespace is consistent with the surrounding `Submission` API. No new notation is introduced."
+    "reason": "Author-chosen names such as `colorful_caratheodory`, `euclideanSpace_sum_apply`, `htensor_coord`, `weightedPoint`, and `hmass_total` communicate their roles clearly. The local naming is consistent, with hypotheses grouped by the object or property they establish."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file has no module docstring, and the public theorem `tverberg_theorem` has no docstring. The rubric calls for documentation of substantive public main theorems."
+    "verdict": "adequate",
+    "reason": "The two substantive public helper theorems have useful docstrings explaining the colorful Carathéodory result and Sarkaria construction. The many internal proof stages are not separately documented, but their descriptive names provide some navigational support."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is short and structured around the natural-number cases: `omega` eliminates the contradictory zero case, and the successor case explicitly bridges the index expression before applying `tverberg_succ`. The restricted `simpa only` makes the required normalization visible."
+    "reason": "The proof is decomposed into a reusable geometric helper and a tensor-based Tverberg proof, with intermediate facts isolating cardinality, support, coordinate, mass, and center-of-mass arguments. The entry theorem is appropriately thin and delegates to `tverberg_succ`, while the longer proofs use explicit local definitions and named invariants instead of a monolithic tactic block."
   },
   "overall": {
-    "verdict": "adequate",
-    "reason": "The implementation is concise and effectively reuses the imported successor theorem, but the new public theorem lacks the required documentation."
+    "verdict": "strong",
+    "reason": "Visible code shows a well-structured solution with meaningful helper reuse, clear local organization, and documentation for its main constructions. The scoped heartbeat increases are explicit and limited to the two computationally substantial theorem proofs."
   },
-  "summary": "A clean wrapper proof with good reuse; add module and theorem documentation."
+  "summary": "A strong, well-decomposed submission whose main geometric and tensor constructions are both documented and reused effectively.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "341f042362d642543f7125c65732fe8b78c10c2d4a1c4c898f2ba21e8e052058",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

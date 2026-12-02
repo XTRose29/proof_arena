@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The code effectively delegates to an existing helper without introducing redundant or duplicated logic."
+    "reason": "The submission makes extensive and effective use of Mathlib's measure theory, Lp spaces, and Hilbert space geometry (such as orthogonal projections). Local helper lemmas are appropriately constructed to bridge API gaps without duplicating existing library functionality."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "The name `riesz_brothers_theorem` correctly identifies the result and follows standard Mathlib naming conventions for named theorems."
+    "reason": "Names for definitions (e.g., `futureSubspace`, `wanderingVector`, `spectralDensity`) and lemmas are highly descriptive, mathematically precise, and perfectly consistent with Lean's naming conventions."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The main public theorem `riesz_brothers_theorem` lacks a docstring describing its mathematical statement. A module docstring is also missing."
+    "reason": "The submission completely lacks comments and docstrings. Given the highly non-trivial mathematical strategy (building a Wold decomposition for a shift operator on an L2 space), explanatory text is sorely needed to guide the reader."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a direct, robust exact term that safely delegates to the helper."
+    "reason": "The proof is expertly decomposed into a sequence of well-chosen abstractions. By formalizing the Wold decomposition approach to the F. and M. Riesz theorem, the code remains modular, robust, and highly maintainable."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof is correct and effectively structured, but the file fails to provide any documentation for the main theorem."
+    "verdict": "strong",
+    "reason": "This is a remarkably sophisticated and elegantly structured proof that successfully leverages advanced Hilbert space geometry. Although the lack of documentation is a drawback, the exceptional architectural quality of the mathematical formalization stands out."
   },
-  "summary": "Provide a module docstring and a docstring for the main theorem."
+  "summary": "An outstanding, modular proof using Wold decomposition on L2 spaces, albeit lacking in explanatory comments.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "44777d0593da099ad854e944d1610e8778cd59103a756f451a2b950da2a878d6",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

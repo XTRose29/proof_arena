@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The theorem is a direct public wrapper around `Helpers.complementary_polynomial P hP`. The visible code does not establish whether that helper is intended as an internal implementation or whether this wrapper duplicates an existing exported API, so no stronger reuse finding is supported."
+    "verdict": "strong",
+    "reason": "The helper module makes extensive, targeted use of Mathlib polynomial, complex-analysis, topology, and tactic APIs (for example `Polynomial.eval_homogenize`, `IsAlgClosed.exists_aeval_eq_zero`, and `Circle` lemmas). It also introduces reusable local abstractions such as `cayley`, `conjPoly`, `residualReal`, and `uncayley` rather than repeating their constructions."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "`exists_complementary_polynomial_on_unit_circle` accurately describes the existential conclusion and its unit-circle hypothesis. No notation is introduced."
+    "reason": "Author-chosen helper names are generally descriptive and consistent with their roles, such as `cayley_residual_formula`, `natDegree_uncayley_le`, and `eval_reflect_conjPoly_circle`. The short local names (`A`, `R`, `S`, `d`, `l`) are scoped to individual proofs and are accompanied by defining equations."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The public theorem has no docstring. The snippet also contains no module docstring, although whether this is a substantive standalone file cannot be determined from the excerpt."
+    "reason": "Aside from file separators, the submission contains no explanatory comments or docstrings for the nontrivial transformations and factorization construction. The code's theorem names provide some guidance, but the long helper pipeline is not documented at a higher level."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a single direct application of `Helpers.complementary_polynomial`, with no brittle rewrite chains, undocumented definitional-equality manipulation, or unnecessary intermediate reasoning."
+    "reason": "The substantive proof is decomposed into focused lemmas for degree bounds, Cayley evaluation, conjugation, residual nonnegativity, and reconstruction, with the entry theorem delegating cleanly to `complementary_polynomial`. Many delicate algebraic steps explicitly establish needed nonzero and degree hypotheses before applying rewriting or cancellation lemmas."
   },
   "overall": {
-    "verdict": "adequate",
-    "reason": "The wrapper is concise and clearly named, but its lack of documentation is a visible issue. Its necessity relative to the imported helper cannot be assessed from this snippet alone."
+    "verdict": "strong",
+    "reason": "The visible submission presents a well-structured helper-based proof with substantial local reuse and a thin required forwarding wrapper. Its main weakness is the absence of prose documentation, not a lack of visible proof decomposition or organization."
   },
-  "summary": "A concise, readable forwarding theorem that should add documentation; the excerpt alone cannot verify whether the wrapper is necessary."
+  "summary": "A strongly structured and reusable proof development whose main improvement opportunity is explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6347e92059fae6d3f7fbef301f246ebad27aa53badb5e0ca0009ff743a710942",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

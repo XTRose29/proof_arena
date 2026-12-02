@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a thin wrapper that directly calls Helpers.riesz_brothers_theorem with identical signature, creating unnecessary duplication."
+    "verdict": "adequate",
+    "reason": "Makes good use of Mathlib and builds useful local abstractions, but the main theorem is just a thin wrapper delegating to a large helper. Some proof patterns are repeated without abstraction."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "Uses lowercase 'riesz' for a proper name theorem and the nonstandard 'brothers_theorem' suffix that doesn't describe the mathematical conclusion in standard Mathlib terminology."
+    "verdict": "strong",
+    "reason": "Names are descriptive, consistent, and follow Lean conventions. Helper names like fourierShiftLIE, wanderingVector, and futureSubspace clearly indicate their mathematical purpose."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "No module docstring and the public theorem lacks a docstring, despite its purpose not being clear from the nonstandard name."
+    "reason": "The submission contains virtually no documentation: no module headers, docstrings, or comments explaining the proof strategy. This makes the complex functional-analytic argument hard to follow."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "Proof is a single robust application of the helper theorem, avoiding brittle rewriting chains."
+    "verdict": "adequate",
+    "reason": "The proof is well-decomposed into clear abstractions (future/tail/wandering subspaces) with good structure, but individual tactic proofs are dense and lack explanatory comments. The decomposition is solid but readability suffers from missing inline documentation."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Unnecessary wrapper duplication, nonstandard naming, and missing documentation need addressing despite the clean proof structure."
+    "verdict": "adequate",
+    "reason": "Technically solid implementation with good naming and decomposition into manageable pieces, but severely lacking in documentation for such a complex theorem. The structure is sound but needs comments to be maintainable."
   },
-  "summary": "Redundant wrapper with nonstandard naming and no documentation."
+  "summary": "Well-structured but undocumented: solid functional-analytic proof missing explanatory comments.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "44777d0593da099ad854e944d1610e8778cd59103a756f451a2b950da2a878d6",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

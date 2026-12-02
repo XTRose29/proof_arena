@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The code effectively delegates the two directions of the equivalence to previously established helper lemmas without duplicating their internal logic."
+    "verdict": "strong",
+    "reason": "The submission heavily leverages Mathlib's advanced topology and measure theory libraries, making excellent use of abstractions like `FiniteMeasure`, ultrafilters, and `BoundedContinuousFunction`, alongside effective automation via `omega`, `ring`, and `positivity`."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name `hausdorff_hildebrandt_schoenberg` does not describe the conclusion. It should be named `isMomentConfiguration_iff_hausdorffBounded` following standard Mathlib conventions."
+    "verdict": "strong",
+    "reason": "Helper lemmas and definitions are given highly descriptive, consistent names (e.g., `product_choose_ratio_tendsto_zero`, `atomic_signed_moment_tendsto`) that clearly broadcast their mathematical roles."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file lacks a module docstring, and the main public theorem `hausdorff_hildebrandt_schoenberg` is entirely undocumented."
+    "reason": "Except for a single docstring on the `kernel` definition, the nearly 900-line submission is entirely devoid of explanatory comments or module-level documentation to guide the reader through its complex strategy."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is concise and robust, cleanly breaking down the logical equivalence and directly applying the exact helper lemmas for each direction."
+    "reason": "The proof is exceptionally well-decomposed into logical stages: combinatorial identities, analytical bounds on coefficient ratios, atomic measure constructions, and weak limits, yielding highly robust and maintainable code."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "While the proof is simple and correct, the code requires proper documentation and a name that describes the mathematical conclusion rather than its historical authors."
+    "verdict": "strong",
+    "reason": "Despite the lack of explanatory comments, the structural decomposition and expert utilization of Lean's mathematical libraries make this a remarkably high-quality formalization."
   },
-  "summary": "Solid structural reuse, but missing essential documentation and standard naming conventions."
+  "summary": "A masterful and highly structured formalization utilizing advanced measure theory, hampered only by an almost complete lack of documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "3fe3876c9149966aa152172e5d6d53d9c770341f0cb5395589981fe32b7217ef",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

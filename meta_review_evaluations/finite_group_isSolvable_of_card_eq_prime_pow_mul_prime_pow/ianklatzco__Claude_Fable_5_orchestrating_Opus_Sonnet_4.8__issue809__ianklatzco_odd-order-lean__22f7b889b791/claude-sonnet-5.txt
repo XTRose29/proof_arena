@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "needs_work",
-    "reason": "The theorem is a thin wrapper around the imported `burnside_solvable` lemma from Submission.Burnside, differing only by converting `Fintype.card` to `Nat.card` via `Nat.card_eq_fintype_card`; no new mathematical content is added beyond this conversion."
+    "reason": "The eigen-projection construction and proof in `Module.End.exists_zeta_pow_eigenProjections` in Burnside.lean is an almost verbatim duplicate of the proof body of `Module.End.trace_eq_sum_zeta_pow_mul_natCast` in ClassFunction.lean; the docstring explicitly acknowledges this duplication was a deliberate choice to avoid touching an already-reviewed file rather than factoring a shared lemma, which is avoidable duplicated reasoning visible in the source."
   },
   "naming": {
     "verdict": "adequate",
-    "reason": "The name follows the conclusion-first `isSolvable_of_...` pattern used elsewhere, but the added `finite_group_` prefix is redundant since the `[Fintype G]` instance already conveys finiteness, making the name longer than needed without describing new content."
+    "reason": "Names like `Irr.eq_zero_or_norm_eq`, `Irr.ker`, `Irr.omega`, `MonoidAlgebra.classSum`, `classMulCoeff` are descriptive and consistent with MathComp-derived conventions noted in docstrings, though some private helper names (e.g. `Complex.re_natCast_mul_finset_sum`) are terse and only clarified by accompanying comments."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "There is no module docstring for this file and no docstring on the public theorem explaining its statement or relation to `burnside_solvable`."
+    "verdict": "strong",
+    "reason": "Nearly every file and major theorem carries detailed module docstrings and inline comments explaining proof routes, design decisions, MathComp correspondences, and even flagged risks/omissions, which is unusually thorough across the whole bundle."
   },
   "proof_quality": {
     "verdict": "adequate",
-    "reason": "The proof is short and uses a single `rw` plus `haveI`/`have` instance setup, but the line `have _ := hpq` is an unexplained no-op that obscures whether `hpq` is actually needed, which is a minor smell."
+    "reason": "The proofs are decomposed into well-scoped stages (eigen-projections, dichotomy, kernel/class-size lemma, induction) with clear lemma statements and careful handling of edge cases (e.g. n=0, abelian base case), but rely on several `private` helper duplications, long tactic chains with many `set`/`rw` steps that reduce readability, and the acknowledged unverified `rfl` relying on Mathlib internals in SchurZassenhaus.lean is a documented robustness risk."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The theorem largely restates an existing lemma with a superficial card-conversion and lacks any documentation, despite an otherwise clean short proof."
+    "verdict": "adequate",
+    "reason": "The submission is a substantial, well-documented formalization with sensible decomposition into stages and helper files, but it carries one clearly self-acknowledged case of avoidable proof duplication and some fragility (a defeq-dependent `rfl` flagged by the authors themselves) that weigh against the otherwise strong documentation and structure."
   },
-  "summary": "A thin, undocumented wrapper around `burnside_solvable` that should either cite/reuse the existing lemma more directly or be documented and justified as a genuinely new specialization."
+  "summary": "A thoroughly documented, well-structured multi-file proof of Burnside's p^a q^b theorem, weakened by an admitted duplicated eigen-projection construction and a couple of fragile, self-flagged proof steps.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6807e4c3a8d86897ad03a016dbb7e3d039f7a02f7c6e3c09ff22949795e835b2",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

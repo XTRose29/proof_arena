@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem is built by directly reusing two existing lemmas (test_diff_nonneg_of_positive and test_positive_of_diff) for each direction, with no re-derivation of their content."
+    "reason": "The proof extensively reuses Mathlib results (bernsteinPolynomial, descPochhammer, Nat.stirlingSecond, Finset.sum_prod_piFinset, measure-theoretic integral lemmas, compactness lemmas) and builds a coherent chain of local abstractions (testMoment, testBasis, testWeight, testApprox, testClamp) rather than re-deriving existing library facts."
   },
   "naming": {
     "verdict": "adequate",
-    "reason": "hausdorff_positivity names the equivalence as a positivity criterion consistent with the Hausdorff moment problem context, though it does not hint at the diff-based characterization, which is a minor mismatch but not clearly nonstandard."
+    "reason": "Helper names carry some semantic content (Moment, Coord, Grid, Basis, Box, Weight, Approx, Clamp) but the uniform 'test' prefix across dozens of definitions and lemmas is unusual for non-wrapper code and obscures their mathematical roles at a glance."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring for the file and no docstring on the theorem explaining IsPositiveMomentConfiguration or the diff-based characterization it is equivalent to."
+    "reason": "There are no doc-comments or explanatory prose anywhere in Submission.lean or Check.lean describing the overall Bernstein-approximation strategy, despite the proof's considerable length and multi-stage structure."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a minimal, robust `constructor; exact ...; exact ...` that cleanly delegates to two existing lemmas with no brittle chains or undocumented defeq tricks."
+    "reason": "The argument is carefully decomposed into many small, well-scoped lemmas (descending factorial identities, Stirling expansion, grid/weight construction, tendsto arguments, compactness-based existence of a limit measure) with explicit case splits and calc chains, showing genuine structured reasoning rather than a monolithic tactic block."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof and reuse are solid, but the complete absence of documentation for a public theorem and its file is a clear gap per the rubric."
+    "verdict": "adequate",
+    "reason": "Substantial, well-organized mathematical engineering with good library reuse and proof decomposition is undercut by the complete absence of explanatory documentation and an opaque 'test' naming convention for the core helpers."
   },
-  "summary": "Clean, well-reused combination of two existing lemmas into an iff, but it ships with no module or theorem docstring."
+  "summary": "A technically substantial proof with strong decomposition and library reuse, but its value is diminished by zero documentation and uniformly generic 'test'-prefixed helper names.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "fb80a20fc800ee439044fa96768c6334bfbb00d8d773535fe246efb789bb4119",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

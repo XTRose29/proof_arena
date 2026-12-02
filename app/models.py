@@ -71,6 +71,17 @@ class PreferenceEvaluation(Base):
     created_at: Mapped[str] = mapped_column(Text, nullable=False)
 
 
+class PreferenceEvaluationSource(Base):
+    """Immutable source snapshots; backfilled before existing proofs are refreshed."""
+    __tablename__ = "preference_evaluation_sources"
+
+    evaluation_id: Mapped[int] = mapped_column(
+        ForeignKey("preference_evaluations.id", ondelete="CASCADE"), primary_key=True)
+    a_content: Mapped[str | None] = mapped_column(Text)
+    b_content: Mapped[str | None] = mapped_column(Text)
+    policy_version: Mapped[str] = mapped_column(Text, nullable=False)
+
+
 class PreferenceVote(Base):
     __tablename__ = "preference_votes"
     __table_args__ = (

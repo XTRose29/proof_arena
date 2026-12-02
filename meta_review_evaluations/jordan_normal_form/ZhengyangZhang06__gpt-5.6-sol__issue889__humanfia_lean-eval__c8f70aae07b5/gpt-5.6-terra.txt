@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem is a thin, named entry point that directly reuses `Helpers.jordanChainBasis f` rather than rederiving the result. No duplicated proof machinery is introduced in this source."
+    "reason": "The submission builds on relevant existing abstractions and lemmas, including bases, submodule quotients, direct sums, generalized eigenspaces, and nilpotence results. The public theorem appropriately delegates to the locally proved `Helpers.jordanChainBasis`."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name `jordan_normal_form` is broadly aligned with the conclusion about existence of a `JordanChainBasis`, though the conclusion itself is phrased in terms of a basis rather than an explicit normal-form object."
+    "verdict": "strong",
+    "reason": "Author-defined names such as `NilpotentChainBasis`, `top_quotient_linearIndependent`, `extendChainIndexEquiv`, and `nilpotentChainBasisOfPowEqZero` are descriptive and consistently scoped. Private helper names clearly reflect their roles."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "This substantive public theorem has no docstring, and the file has no module docstring explaining the exported Jordan-normal-form existence result."
+    "verdict": "adequate",
+    "reason": "The two central constructions are documented with docstrings, and the code structure makes their purpose reasonably apparent. Most private equivalence and proof helpers have no prose documentation, though their names provide useful local guidance."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a direct application of `Helpers.jordanChainBasis f`, with no brittle rewriting, definitional-equality manipulation, or unnecessary intermediate steps."
+    "reason": "The proof is substantially decomposed: it first establishes a nilpotent chain-basis construction, then assembles component bases over generalized eigenspaces. Intermediate facts such as quotient independence, basis reindexing behavior, and chain-index equivalences isolate difficult dependent-index manipulations instead of leaving them inline."
   },
   "overall": {
-    "verdict": "adequate",
-    "reason": "The implementation is concise and appropriately reuses the helper theorem, but the public theorem and file lack documentation."
+    "verdict": "strong",
+    "reason": "Visible code presents a coherent, maintainable construction with meaningful local abstractions and a thin benchmark-facing entry theorem. The implementation is lengthy but organized around reusable stages rather than a single monolithic proof."
   },
-  "summary": "A clean forwarding theorem with good proof economy; add module and declaration documentation."
+  "summary": "A well-structured constructive submission with strong decomposition and clear helper naming; documentation is present for the main results but lighter for internal machinery.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d91c035f3c2719322718fd2f9e539fa6bcba9b6488895615ca4c570d74940af",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

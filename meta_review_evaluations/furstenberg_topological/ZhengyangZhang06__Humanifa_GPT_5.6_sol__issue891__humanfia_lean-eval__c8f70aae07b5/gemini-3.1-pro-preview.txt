@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The proof effectively reuses a helper lemma (`Helpers.exists_multiply_recurrent_of_continuous`) to close the goal immediately."
+    "reason": "The submission makes excellent use of Mathlib's topology, filter, and metric space libraries, leveraging powerful tools like `zorn_superset` for minimal invariant sets and `dense_iInter_of_isOpen` for the Baire Category Theorem."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The theorem name uses standard mathematical terminology for this result, which is acceptable for notable named theorems."
+    "verdict": "strong",
+    "reason": "Helper lemmas consistently follow Mathlib naming conventions, using clear descriptive names (e.g., `isOpen_approxReturn`, `exists_multiply_recurrent_of_dense_orbits`) that directly reflect their mathematical statements."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The theorem `furstenberg_topological_recurrence` is a public declaration and lacks a docstring explaining the result."
+    "verdict": "adequate",
+    "reason": "The main helper theorem has a clear docstring. While the intermediate private lemmas lack explicit docstrings, the highly modular decomposition and well-named `have` statements make the logical flow accessible."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a clean and robust one-liner using `simpa`."
+    "reason": "The proof is exceptionally well-structured. It decomposes a complex problem into manageable, logically coherent abstractions: reducing to minimal invariant sets, bounding approximate returns via combinatorics, and concluding with a clean Baire Category argument."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code is clean and mathematically sound but requires proper documentation for the public theorem."
+    "verdict": "strong",
+    "reason": "This is a high-quality, robust submission that demonstrates excellent architectural choices, clean variable scoping, and highly idiomatic use of the Lean math library."
   },
-  "summary": "Add a descriptive docstring to the main theorem."
+  "summary": "A remarkably clean and modular formalization that elegantly breaks down a deep dynamical systems proof.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6adcd484d802ca9fb3bd872444b3b7e24d3e7a49f77ec58322efd84f94a3d7f4",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

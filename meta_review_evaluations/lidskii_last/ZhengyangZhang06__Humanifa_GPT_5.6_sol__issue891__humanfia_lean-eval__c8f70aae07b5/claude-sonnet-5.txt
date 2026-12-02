@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem body is a bare `exact Helpers.lidskii_last_proof hA hB` with an identical statement to the helper, making `lidskii_last` an unnecessary thin wrapper around `Helpers.lidskii_last_proof` rather than adding new material."
+    "verdict": "strong",
+    "reason": "The proof builds a substantial local library (rank-one decomposition, eigenvalue monotonicity via min-max/subspace intersection, triangle inequality lemmas) and reuses Mathlib facts like eigenvectorBasis, eigenvalues_antitone, PosSemidef, finrank_span_eq_card, and Submodule.finrank_add_finrank_le_of_disjoint rather than re-deriving them from scratch."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "`lidskii_last` references the classical Lidskii inequality by name, which is reasonable, though 'last' is vague about which part of a multi-lemma development it denotes without more context from the file."
+    "verdict": "strong",
+    "reason": "Helper names such as re_inner_apply_eq_sum, eigenvalues_mono_of_re_inner_le, rankOne_posSemidef, diagPart_apply, decompCoeff/decompVec, and sum_abs_eigenvalues₀_triangle are descriptive and consistent with their mathematical content and with Mathlib naming conventions."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring explaining the file's purpose and no docstring on the public theorem `lidskii_last` describing the Lidskii inequality it states."
+    "reason": "Aside from a single top-level module comment ('Local spectral and rank-one decomposition lemmas...'), there are no docstrings or inline comments explaining the strategy (e.g., the min-max subspace argument, the rank-one decomposition of a Hermitian matrix, or the offHalf/offVec construction), which would greatly help a reader follow the nontrivial multi-step proof."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The one-line `exact` delegating to `Helpers.lidskii_last_proof` is simple and not brittle, though it offers no insight since all substantive reasoning is hidden in the helper file."
+    "verdict": "strong",
+    "reason": "The submission decomposes a nontrivial Lidskii-type inequality into clearly separated, well-scoped lemmas (eigenvalue monotonicity via subspace intersection, rank-one perturbation bounds, triangle inequality, and an explicit Hermitian decomposition into rank-one pieces), with each lemma proved by concrete calculational steps rather than large opaque tactics; the entry theorem is a short but faithful assembly of these pieces."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The file is an undocumented, thin pass-through wrapper around a helper lemma with the same statement, adding no visible new content or explanation."
+    "verdict": "strong",
+    "reason": "The submission presents a well-structured, modular proof of a nontrivial spectral inequality with good reuse of Mathlib and sensible naming, though it would benefit from more in-proof documentation of the overall strategy."
   },
-  "summary": "A minimal wrapper theorem that forwards directly to `Helpers.lidskii_last_proof` without documentation, raising both reuse and documentation concerns."
+  "summary": "A substantial, well-decomposed proof development with strong library reuse and clear naming, let down only by sparse documentation of the overall proof strategy.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "9488354ed2df5630ee77dd152dc23428de0cb84acdcc7f0ab7a9c9c1d18eb5c5",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

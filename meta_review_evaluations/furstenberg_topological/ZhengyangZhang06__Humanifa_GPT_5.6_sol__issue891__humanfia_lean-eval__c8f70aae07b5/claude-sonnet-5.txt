@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The theorem is a thin wrapper delegating directly to Helpers.exists_multiply_recurrent_of_continuous, but this is the top-level statement being proved and no evidence of duplicating an existing Mathlib/TauCeti lemma with the same content is visible."
+    "verdict": "strong",
+    "reason": "Makes substantial use of Mathlib lemmas (zorn_superset, isCompact_iff_compactSpace, Metric.isOpen_iff, dist_triangle, Combinatorics.exists_mono_homothetic_copy, dense_iInter_of_isOpen, tendsto_one_div_add_atTop_nhds_zero_nat) rather than re-deriving standard facts, and factors the proof into small reusable private lemmas (coe_restrict_iterate, denseRange_restrict_iterate, approxReturn helpers) that are each called multiple times."
   },
   "naming": {
     "verdict": "adequate",
-    "reason": "furstenberg_topological_recurrence describes the conclusion (existence of a multiply recurrent point) using the IsMultiplyRecurrent terminology already established in Helpers, consistent with its usage."
+    "reason": "Helper names like exists_minimal_closed_invariant, denseRange_restrict_iterate, approxReturn, isOpen_approxReturn, dense_approxReturn, exists_multiply_recurrent_of_dense_orbits are descriptive and consistent with Mathlib conventions, though some local let-bound names (C, R, n, x₀, idx) are terse but locally scoped and reasonably clear given surrounding context."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file has no module docstring and the theorem itself carries no docstring explaining the recurrence result, despite being the main public declaration of a substantive file."
+    "reason": "Only the final public theorem exists_multiply_recurrent_of_continuous has a docstring; the private helpers, the overall proof strategy (minimal set + van der Waerden-style combinatorial argument), and nontrivial steps like the Zorn's lemma invariant-set construction or the approxReturn density argument lack any explanatory comments."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is a single concise simpa only unfolding IsMultiplyRecurrent to apply the helper lemma, which is robust and not a brittle rewrite chain."
+    "verdict": "strong",
+    "reason": "The proof is well decomposed into logically separated lemmas (minimal invariant set, dense orbits, open dense approximate-return sets, combinatorial coloring via mono_homothetic_copy, final recurrence extraction), each handling one piece of a genuinely nontrivial multiple recurrence argument, with calc blocks and explicit epsilon/delta management rather than brittle one-liners."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof and naming are sound and reuse the helper appropriately, but the complete absence of module and theorem documentation is a clear gap."
+    "verdict": "strong",
+    "reason": "The submission delivers a substantive, well-structured proof of a nontrivial theorem using appropriate library lemmas and clean decomposition, with the main weakness being a near-total absence of in-line documentation/comments explaining the proof strategy and key steps."
   },
-  "summary": "A concise, correctly-named wrapper theorem with a robust proof, but it lacks any documentation."
+  "summary": "A mathematically substantial, well-decomposed proof with good library reuse and clear helper names, let down mainly by minimal documentation of the nontrivial combinatorial/topological argument.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6adcd484d802ca9fb3bd872444b3b7e24d3e7a49f77ec58322efd84f94a3d7f4",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

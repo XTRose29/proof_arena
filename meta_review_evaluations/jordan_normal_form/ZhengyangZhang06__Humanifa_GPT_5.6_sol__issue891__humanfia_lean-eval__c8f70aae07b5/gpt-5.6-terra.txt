@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem is a thin, appropriately named submission-facing wrapper around `Helpers.jordanChainBasis f`; the code visibly reuses that existing helper rather than reproving the result."
+    "reason": "The proof builds on existing abstractions and lemmas such as `Basis`, `Submodule`, `LinearIndependent`, quotient maps, direct sums, and generalized-eigenspace results. Local helpers such as `extendChainIndexEquiv` and `NilpotentChainBasis.top_quotient_linearIndependent` encapsulate repeatedly needed constructions."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "`jordan_normal_form` concisely describes the existence conclusion involving `JordanChainBasis f`, and no new notation is introduced."
+    "reason": "Author-defined theorem and helper names are descriptive and consistently scoped, including `nilpotentChainBasisOfPowEqZero`, `topCoord_apply_eq_zero`, and `extendChainIndexEquiv_castSucc`. Short local names such as `Rng`, `fR`, and `pb` occur within a tightly related proof context."
   },
   "documentation": {
     "verdict": "adequate",
-    "reason": "This is a very small wrapper-only file with no substantive new definition or proof structure. It contains no module or declaration docstring, but the declaration's purpose is apparent from its statement and direct delegation."
+    "reason": "The custom structure and the two substantive public construction theorems have concise docstrings explaining their roles. Many private equivalence and coordinate helpers are undocumented, although their names and statements provide useful local explanation."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a direct application of `Helpers.jordanChainBasis f`, with no brittle rewrite chains, definitional-equality manipulation, or duplicated reasoning."
+    "reason": "The submission decomposes the construction into private index-equivalence, coordinate, and independence lemmas, then separates nilpotent and generalized-eigenspace assembly. The central induction is long, but it uses named intermediate facts and explicit local definitions rather than relying on opaque automation."
   },
   "overall": {
     "verdict": "strong",
-    "reason": "The source is minimal and readable, exposing the requested theorem by directly reusing the available helper."
+    "reason": "Visible code presents a substantial, structured helper implementation, with the required entry theorem appropriately forwarding to `Helpers.jordanChainBasis`. The proof organization and use of local abstractions support maintainability despite the length of the main construction."
   },
-  "summary": "A concise wrapper theorem that cleanly delegates to the existing Jordan-chain-basis result."
+  "summary": "A well-structured constructive submission with strong library reuse and clear helper decomposition; documentation is present for the main ideas but lighter for private details.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d91c035f3c2719322718fd2f9e539fa6bcba9b6488895615ca4c570d74940af",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

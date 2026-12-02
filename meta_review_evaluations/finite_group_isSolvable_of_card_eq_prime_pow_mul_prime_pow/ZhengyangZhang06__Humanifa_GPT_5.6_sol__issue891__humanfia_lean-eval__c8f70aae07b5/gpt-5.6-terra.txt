@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The new theorem is a thin wrapper around `BurnsideCharacter.isSolvable_of_card_dvd_prime_pow_mul_prime_pow`: its proof only applies that theorem and rewrites `hcard` to obtain the required divisibility. The equality-specialized declaration adds no visible reasoning or API beyond the existing divisibility result."
+    "verdict": "strong",
+    "reason": "The submission makes extensive, targeted use of Mathlib results and structures, including splitting fields, character polynomials, semisimplicity, Sylow theory, subgroup indices, and trace lemmas. It also introduces reusable local abstractions such as `classSum`, `averagingIdempotent`, block representations, and their associated lemmas."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "The name accurately describes the assumptions and conclusion visible in the statement: a finite group's solvability follows when its cardinality equals a product of two prime powers."
+    "reason": "Author-defined names are generally descriptive and consistently reflect their roles, for example `block_classSum_trace_relation`, `exists_unique_trivial_block`, and `false_of_simple_card_dvd_prime_pow_mul_prime_pow`. Local names such as `htrace`, `hcard`, and `hscalar` are conventional and used in bounded proof scopes."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The source contains neither a module docstring nor a docstring for the public theorem, so the purpose of this exported equality-specialized result is undocumented."
+    "reason": "Apart from file separators, the submission contains no explanatory comments or docstrings despite a large helper module with several substantial constructions and long proof chains. Names communicate much of the structure, but they do not document the intended organization or the purpose of major intermediate results."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is short and directly reuses the imported theorem rather than reconstructing its argument. However, the explicitly named `_hpq : p ≠ q` hypothesis is unused by the proof, which makes the statement carry a visibly redundant assumption."
+    "verdict": "strong",
+    "reason": "The proof is decomposed into many focused lemmas, with the entry theorem delegating to the substantive divisibility result. The code uses explicit intermediate facts, `calc` chains, and local definitions to make long arguments structured, although some closely related eigenvalue/power reasoning is repeated within `character_lift`."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof is concise and the name is descriptive, the declaration is a minimal wrapper over an existing theorem and lacks documentation."
+    "verdict": "strong",
+    "reason": "This is a substantial, well-factored visible proof development with strong library integration and clear helper boundaries. Its principal visible weakness is the absence of documentation for the large supporting module."
   },
-  "summary": "A concise wrapper with clear naming, but it should justify its separate API or rely on the existing divisibility theorem and add documentation."
+  "summary": "A strong and extensively decomposed Lean solution, limited mainly by missing explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "a3397ee0fef0f74d55a6189a31f49c470994d4a9e09230520f1f481459ca0edf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem is a thin existential packaging of the imported `Submission.Helpers.theUnlink`, `theHopfLink`, and `unlink_not_isotopic_hopf`, rather than re-proving their content."
+    "reason": "The submission builds useful local abstractions for curves, knots, links, and the constructed map, while visibly reusing Mathlib continuity, derivative, covering-map, and topology APIs. The entry theorem appropriately delegates to the substantive helper result."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "`exists_nonisotopic_link` accurately describes the existential conclusion and does not overstate the result."
+    "reason": "Author-chosen names such as `circleXY10`, `projToC`, `diskRetract`, `constructF_fun`, and `diffeo_preserves_complement` are descriptive and consistently organized by role. The helper namespace cleanly separates implementation from the required entry point."
   },
   "documentation": {
-    "verdict": "adequate",
-    "reason": "The source adds only a small public theorem and no substantive definitions; it has no docstring, but the theorem name and statement are self-descriptive."
+    "verdict": "strong",
+    "reason": "Section headers and comments explain the curve setup, the covering-space strategy, the retraction, projection, and the final contradiction. The detailed comment preceding `unlink_not_isotopic_hopf` connects the constructed lemmas to the final proof."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a direct constructor term that clearly identifies the two witnesses and reuses the imported non-isotopy result without brittle rewriting or definitional-equality manipulation."
+    "verdict": "adequate",
+    "reason": "The proof is decomposed into many focused lemmas and the final theorem is concise, but several foundational curve and continuity proofs use dense chains of broad automation (`simp_all`, `aesop`, `norm_num`) and repeated low-level coordinate manipulation. These choices make those portions harder to audit and potentially more sensitive to simplifier behavior."
   },
   "overall": {
     "verdict": "strong",
-    "reason": "This is concise, readable glue code that exposes the requested existential result through existing helper declarations."
+    "reason": "The visible submission presents a well-structured, documented helper development culminating in a thin benchmark-facing theorem. Its main maintainability limitation is localized to some tactic-heavy implementation details rather than the overall decomposition."
   },
-  "summary": "A clear one-line existential theorem built directly from the supplied link examples and their non-isotopy proof."
+  "summary": "A strongly organized and well-documented submission with good abstraction and library use, though some low-level proofs are automation-heavy.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "3fa69100055a5a0c4d3f5b87ef1aa4b0ef40d206cb37b81b60855cd63c49ca8a",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

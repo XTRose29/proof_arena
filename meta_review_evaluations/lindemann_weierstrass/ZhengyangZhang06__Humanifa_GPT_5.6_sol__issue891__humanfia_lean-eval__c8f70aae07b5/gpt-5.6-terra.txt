@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "This theorem is an exact thin wrapper around the imported `Submission.Final.algebraicIndependent_exp_of_algebraic` with identical arguments and conclusion. Call that existing declaration directly rather than adding a duplicate public API."
+    "verdict": "strong",
+    "reason": "The submission builds reusable local abstractions such as `groupPolynomial`, `orbitProduct`, `balancedOrbit`, `IntegralSupport`, and `moment`, and applies existing API lemmas rather than expanding their internals. The public entry theorem is a thin delegation to the substantive helper theorem, while the supporting files contain the actual reasoning."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "`lindemann_weierstrass` is a conventional name for the result expressed by the conclusion, though the underlying imported theorem has the more descriptive API name."
+    "verdict": "strong",
+    "reason": "Author-defined helper names generally describe their roles clearly and consistently, including `mapAut_balancedOrbit`, `balancedOrbit_integralSupport`, and `no_relation_of_integral_galois`. Local names such as `bL`, `hb0`, and `hrel` follow conventional Lean proof naming and are scoped tightly."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The new public theorem has no docstring. If retained as a distinct public declaration, it should document the result rather than merely forwarding to the imported theorem."
+    "reason": "Beyond file separators, the submission contains no explanatory comments or docstrings for the nontrivial constructions and proof phases. Names provide some guidance, but the lengthy Galois and approximation arguments are not documented in prose."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a direct application of the imported theorem, with no brittle rewriting, definitional-equality manipulation, or unnecessary intermediate steps."
+    "verdict": "adequate",
+    "reason": "The proof is decomposed into many focused private definitions and lemmas, with explicit intermediate statements for invariance, integrality support, moments, and the final contradiction. However, both substantive modules set `maxHeartbeats 0`, which removes a resource bound rather than demonstrating a bounded proof, and some similar transport calculations are repeated in separate lemmas."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the forwarding proof is clean, the declaration duplicates an already imported theorem and adds an undocumented public alias without visible additional value."
+    "verdict": "adequate",
+    "reason": "The visible code presents a well-structured, substantial helper development behind the required wrapper and uses descriptive local abstractions. Its lack of documentation and unrestricted heartbeat settings keep it from a stronger maintainability assessment."
   },
-  "summary": "Remove the redundant wrapper and use `Submission.Final.algebraicIndependent_exp_of_algebraic` directly."
+  "summary": "A substantially decomposed and clearly named proof development, weakened mainly by absent documentation and disabled heartbeat limits.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d1d5515085a166469a0912a61859afc0f722dff088203dcaaf4ab8ef0f6c99c",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

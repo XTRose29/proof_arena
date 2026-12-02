@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "adequate",
-    "reason": "The theorem efficiently applies an existing lemma with minimal rewriting, avoiding duplication of complex reasoning."
+    "reason": "Imports a wide range of Mathlib modules and uses its results, but many helper lemmas (e.g., trace identities for monoid algebras, average idempotents) appear to be custom re-derivations of known facts, indicating missed reuse of existing library lemmas for trace and idempotents."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The `finite_group_` prefix is nonstandard and redundant given the `[Fintype G]` context; use `isSolvable_of_card_eq_prime_pow_mul_prime_pow` instead per Mathlib naming conventions."
+    "verdict": "adequate",
+    "reason": "Names are generally descriptive (e.g., `block_classSum_scalar`, `averagingIdempotent_commute_all`) and follow a consistent pattern, though some are overly verbose and could be shortened without losing clarity."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "Missing module docstring and theorem docstring; public theorems require documentation describing the result, not the proof."
+    "reason": "Almost no docstrings or inline comments; top-level purpose of the module and many lemmas is not explained, making the code hard to navigate without reading the proofs in detail."
   },
   "proof_quality": {
-    "verdict": "needs_work",
-    "reason": "The proof is concise but the `_hpq` hypothesis is marked unused yet is mathematically necessary; verify if the hypothesis is redundant or should be passed to the applied lemma."
+    "verdict": "adequate",
+    "reason": "The proof is broken into many focused lemmas, which improves maintainability, but several lemmas (e.g., `false_of_simple_card_dvd_prime_pow_mul_prime_pow`) are long and rely on dense `calc`/`rw` chains that obscure the high‑level reasoning; some repetition of similar trace calculations could be factored out."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Naming and documentation need correction; the unused hypothesis suggests either the statement or proof requires adjustment."
+    "verdict": "adequate",
+    "reason": "The submission provides a complete and well‑structured proof of the target theorem, with good lemma decomposition, but it would benefit from added documentation and more concise naming; library reuse is mixed."
   },
-  "summary": "Thin wrapper with nonstandard naming and missing documentation; unused hypothesis needs clarification."
+  "summary": "Complete proof with solid decomposition but minimal comments and verbose names; library reuse is inconsistent.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "a3397ee0fef0f74d55a6189a31f49c470994d4a9e09230520f1f481459ca0edf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }
