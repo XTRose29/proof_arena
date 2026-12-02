@@ -935,10 +935,12 @@ function buildEvaluationPayload() {
     a: {
       kind: state.comparison.a.kind,
       entityId: state.comparison.a.entityId,
+      sourceHash: state.comparison.a.sourceHash,
     },
     b: {
       kind: state.comparison.b.kind,
       entityId: state.comparison.b.entityId,
+      sourceHash: state.comparison.b.sourceHash,
     },
     preferences: state.preferences,
     evaluator: {

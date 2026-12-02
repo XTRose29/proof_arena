@@ -29,7 +29,8 @@ def humanize_slug(slug: str) -> str:
 def question_set_lean_files() -> list[Path]:
     if not QUESTION_SETS_DIR.exists():
         return []
-    return sorted(path for path in QUESTION_SETS_DIR.rglob("*.lean") if path.is_file())
+    # Each top-level entry is one submission; support modules are never competitors.
+    return sorted(path for path in QUESTION_SETS_DIR.glob("*/*.lean") if path.is_file())
 
 
 def source_lean_files() -> list[Path]:

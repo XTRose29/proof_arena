@@ -24,6 +24,9 @@ from app.config import (  # noqa: E402
     cornell_gateway_base_url,
 )
 from app.services import _evaluation_prompt, _parse_evaluation, _rubric_text  # noqa: E402
+from app.parsing import source_lean_files  # noqa: E402
+from app.submissions import load_submission  # noqa: E402
+from app.review_policy import review_provenance, MAX_REVIEW_CHARS  # noqa: E402
 
 
 MODELS = (
@@ -50,14 +53,7 @@ def chat_completions_url() -> str:
 
 
 def submission_files() -> list[Path]:
-    paths = [
-        path
-        for question_dir in QUESTION_SETS_DIR.iterdir()
-        if question_dir.is_dir()
-        for path in question_dir.glob("*.lean")
-        if path.is_file()
-    ]
-    return sorted(paths, key=lambda path: (path.stat().st_size, str(path)))
+    return source_lean_files()
 
 
 def output_path(submission_path: Path, model: str) -> Path:
@@ -69,11 +65,14 @@ def output_path(submission_path: Path, model: str) -> Path:
     )
 
 
-def valid_existing_evaluation(path: Path) -> bool:
+def valid_existing_evaluation(path: Path, proof_content: str, rubric_text: str) -> bool:
     if not path.is_file():
         return False
     try:
-        _parse_evaluation(path.read_text(encoding="utf-8"))
+        raw = path.read_text(encoding="utf-8")
+        _parse_evaluation(raw)
+        if json.loads(raw).get("_provenance") != review_provenance(proof_content, rubric_text):
+            return False
     except (OSError, ValueError):
         return False
     return True
@@ -153,6 +152,14 @@ def append_jsonl(path: Path, record: dict[str, Any]) -> None:
 
 def save_evaluation(path: Path, evaluation: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Retain the original generated reviews for audit when replacing stale input.
+    if path.exists():
+        from app.review_policy import digest
+        previous = path.read_text(encoding="utf-8")
+        archive = path.parent / "history" / f"{path.stem}-{digest(previous)}.json"
+        archive.parent.mkdir(exist_ok=True)
+        if not archive.exists():
+            archive.write_text(previous, encoding="utf-8")
     temporary_path = path.with_suffix(path.suffix + ".tmp")
     temporary_path.write_text(
         json.dumps(evaluation, ensure_ascii=False, indent=2) + "\n",
@@ -170,13 +177,15 @@ def generate_one(
 ) -> tuple[str, str, str, dict[str, Any]]:
     destination = output_path(submission_path, model)
     relative_submission = str(submission_path.relative_to(QUESTION_SETS_DIR))
-    if valid_existing_evaluation(destination):
-        return "skipped", relative_submission, model, {}
-
     started_at = time.monotonic()
     try:
-        proof_content = submission_path.read_text(encoding="utf-8")
+        proof_content = load_submission(submission_path).require_complete().content
+        if len(proof_content) > MAX_REVIEW_CHARS:
+            raise ValueError("Complete submission exceeds the single-review size limit; not truncated.")
+        if valid_existing_evaluation(destination, proof_content, rubric_text):
+            return "skipped", relative_submission, model, {}
         evaluation, usage = request_evaluation(model, _evaluation_prompt(proof_content, rubric_text))
+        evaluation["_provenance"] = review_provenance(proof_content, rubric_text)
         save_evaluation(destination, evaluation)
         append_jsonl(
             usage_log_path,
@@ -211,6 +220,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit-submissions", type=int)
     parser.add_argument("--model", action="append", choices=MODELS, dest="models")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--existing-only", action="store_true",
+                        help="Regenerate only submission/model combinations already on disk.")
     return parser.parse_args()
 
 
@@ -221,22 +232,32 @@ def main() -> None:
     if args.limit_submissions is not None:
         submissions = submissions[: max(0, args.limit_submissions)]
 
-    jobs = [
+    rubric_text = _rubric_text()
+    # Withhold incomplete inputs; absence of a helper is never a negative rating.
+    bundles = {path: load_submission(path) for path in submissions}
+    incomplete = {path: bundle.missing for path, bundle in bundles.items() if bundle.missing}
+    contents = {path: bundle.content for path, bundle in bundles.items() if not bundle.missing}
+    oversized = {path for path, content in contents.items() if len(content) > MAX_REVIEW_CHARS}
+    contents = {path: content for path, content in contents.items() if path not in oversized}
+    selected = [
         (submission_path, model)
         for submission_path in submissions
         for model in models
-        if not valid_existing_evaluation(output_path(submission_path, model))
+        if submission_path in contents
+        if not args.existing_only or output_path(submission_path, model).is_file()
     ]
-    existing = len(submissions) * len(models) - len(jobs)
+    jobs = [(path, model) for path, model in selected
+            if not valid_existing_evaluation(output_path(path, model), contents[path], rubric_text)]
+    existing = len(selected) - len(jobs)
     print(
         f"submissions={len(submissions)} models={len(models)} existing={existing} "
-        f"pending={len(jobs)} workers={args.workers}",
+        f"pending={len(jobs)} withheld_incomplete={len(incomplete)} "
+        f"withheld_oversized={len(oversized)} workers={args.workers}",
         flush=True,
     )
     if args.dry_run or not jobs:
         return
 
-    rubric_text = _rubric_text()
     usage_log_path = META_REVIEW_EVALUATIONS_DIR / "_generation_usage.jsonl"
     error_log_path = META_REVIEW_EVALUATIONS_DIR / "_generation_errors.jsonl"
     counts = {"generated": 0, "skipped": existing, "failed": 0}

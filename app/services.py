@@ -17,7 +17,6 @@ from sqlalchemy.orm import Session
 
 from .config import (
     META_REVIEW_EVALUATIONS_DIR,
-    REPO_ROOT,
     anthropic_api_key,
     anthropic_base_url,
     claude_model,
@@ -33,12 +32,15 @@ from .models import (
     MetaReviewSession,
     MetaReviewVote,
     PreferenceEvaluation,
+    PreferenceEvaluationSource,
     PreferenceVote,
     Proof,
     Question,
     User,
 )
 from .parsing import guess_author, humanize_slug, question_key_for_path, source_lean_files
+from .submissions import COMPLETE_PREFIX, load_submission, lean_imports
+from .review_policy import CRITERIA, POLICY_VERSION, RUBRIC_TEXT, MAX_REVIEW_CHARS, digest, review_provenance, review_pair_key
 from .schemas import (
     GoogleAuthRequest,
     LoginRequest,
@@ -56,13 +58,6 @@ MODE_LABELS = {
     "same_question_proofs": "Two complete proofs of the same question",
 }
 
-RUBRIC_SOURCES = {
-    "reuse": "https://raw.githubusercontent.com/TauCetiProject/TauCetiReview/main/rubrics/reuse.md",
-    "naming": "https://raw.githubusercontent.com/TauCetiProject/TauCetiReview/main/rubrics/naming.md",
-    "documentation": "https://raw.githubusercontent.com/TauCetiProject/TauCetiReview/main/rubrics/documentation.md",
-    "proof_quality": "https://raw.githubusercontent.com/TauCetiProject/TauCetiReview/main/rubrics/proof-quality.md",
-}
-_rubric_cache: str | None = None
 
 
 def utc_now() -> str:
@@ -218,6 +213,18 @@ def init_database(session: Session) -> None:
 
 
 def sync_question_sets(session: Session) -> dict[str, int]:
+    # Read/validate all sources before touching persistent records.
+    bundles = {path: load_submission(path) for path in source_lean_files()}
+    # Capture what earlier human comparisons saw before changing Proof.content.
+    for evaluation in session.execute(
+        select(PreferenceEvaluation).outerjoin(PreferenceEvaluationSource)
+        .where(PreferenceEvaluationSource.evaluation_id.is_(None))
+    ).scalars():
+        a = session.get(Proof, evaluation.entity_a_proof_id) if evaluation.entity_a_proof_id else None
+        b = session.get(Proof, evaluation.entity_b_proof_id) if evaluation.entity_b_proof_id else None
+        session.add(PreferenceEvaluationSource(
+            evaluation_id=evaluation.id, a_content=a.content if a else None,
+            b_content=b.content if b else None, policy_version="legacy-before-complete-submission-v1"))
     desired_questions: set[str] = set()
     desired_paths: set[str] = set()
 
@@ -230,11 +237,12 @@ def sync_question_sets(session: Session) -> dict[str, int]:
         for proof in session.execute(select(Proof)).scalars().all()
     }
 
-    for path in source_lean_files():
-        rel_path = str(path.relative_to(REPO_ROOT))
+    for path, bundle in bundles.items():
+        # Preserve the published dataset's IDs even from a differently named checkout.
+        rel_path = f"proof_arena/question_sets/{path.parent.name}/{path.name}"
         desired_paths.add(rel_path)
 
-        content = path.read_text(encoding="utf-8")
+        content = bundle.content
         canonical_key = question_key_for_path(path)
         desired_questions.add(canonical_key)
 
@@ -295,6 +303,7 @@ def sync_question_sets(session: Session) -> dict[str, int]:
     return {
         "questions": session.execute(select(func.count(Question.id))).scalar_one(),
         "proofs": session.execute(select(func.count(Proof.id))).scalar_one(),
+        "incomplete": sum(bool(bundle.missing) for bundle in bundles.values()),
     }
 
 
@@ -315,24 +324,32 @@ def proof_payload(session: Session, proof_id: int) -> dict[str, Any]:
     )
     if proof is None:
         raise KeyError(f"Unknown proof id {proof_id}")
+    if not proof["content"].startswith(COMPLETE_PREFIX):
+        raise ValueError("Complete proof context is unavailable. Refresh the submission dataset first.")
+    if len(proof["content"]) > MAX_REVIEW_CHARS:
+        raise ValueError("The complete submission is too large for a single review. It has not been truncated.")
     proof["kind"] = "proof"
     proof["entityId"] = proof["id"]
     proof["lines"] = serialize_lines(proof["content"], 1)
+    proof["sourceHash"] = digest(proof["content"])
     return proof
 
 
 def random_pair_same_question(session: Session, user_id: int | None = None) -> tuple[int, int] | None:
     user_filter = ""
-    params: dict[str, Any] = {}
+    params: dict[str, Any] = {"complete_prefix": COMPLETE_PREFIX + "%", "max_chars": MAX_REVIEW_CHARS}
     if user_id is not None:
         user_filter = """
           AND NOT EXISTS (
             SELECT 1
             FROM preference_evaluations e
+            JOIN preference_evaluation_sources s ON s.evaluation_id = e.id
             WHERE e.user_id = :user_id
               AND (
-                (e.entity_a_proof_id = p1.id AND e.entity_b_proof_id = p2.id)
-                OR (e.entity_a_proof_id = p2.id AND e.entity_b_proof_id = p1.id)
+                (e.entity_a_proof_id = p1.id AND e.entity_b_proof_id = p2.id
+                 AND s.a_content = p1.content AND s.b_content = p2.content)
+                OR (e.entity_a_proof_id = p2.id AND e.entity_b_proof_id = p1.id
+                    AND s.a_content = p2.content AND s.b_content = p1.content)
               )
           )
         """
@@ -347,6 +364,8 @@ def random_pair_same_question(session: Session, user_id: int | None = None) -> t
           ON p1.question_id = p2.question_id
          AND p1.id < p2.id
         WHERE TRIM(p1.content) != TRIM(p2.content)
+          AND p1.content LIKE :complete_prefix AND p2.content LIKE :complete_prefix
+          AND LENGTH(p1.content) <= :max_chars AND LENGTH(p2.content) <= :max_chars
           AND TRIM(p1.title) != TRIM(p2.title)
           {user_filter}
         """,
@@ -383,6 +402,10 @@ def save_preference_evaluation(session: Session, user: User, payload: Preference
     proof_count = session.execute(select(func.count(Proof.id)).where(Proof.id.in_(list(proof_ids)))).scalar_one()
     if proof_count != 2:
         raise KeyError("Unknown proof id.")
+    a = proof_payload(session, payload.a.entityId)
+    b = proof_payload(session, payload.b.entityId)
+    if payload.a.sourceHash != a["sourceHash"] or payload.b.sourceHash != b["sourceHash"]:
+        raise ValueError("The proof source changed. Reload the comparison before voting.")
     if evaluator is not None:
         user.affiliation = evaluator.affiliation.strip()
         user.experience_level = evaluator.experienceLevel.strip()
@@ -398,6 +421,8 @@ def save_preference_evaluation(session: Session, user: User, payload: Preference
     session.add(record)
     session.flush()
 
+    session.add(PreferenceEvaluationSource(evaluation_id=record.id, a_content=a["content"],
+                                           b_content=b["content"], policy_version=POLICY_VERSION))
     votes = {
         "reuse": payload.preferences.reuse,
         "naming": payload.preferences.naming,
@@ -431,33 +456,20 @@ def database_proof_options(session: Session, limit: int = 1000) -> list[dict[str
           q.title AS questionTitle
         FROM proofs p
         JOIN questions q ON q.id = p.question_id
+        WHERE p.content LIKE :complete_prefix AND LENGTH(p.content) <= :max_chars
         ORDER BY q.title ASC, p.title ASC
         LIMIT :limit_value
         """,
-        {"limit_value": limit},
+        {"limit_value": limit, "complete_prefix": COMPLETE_PREFIX + "%", "max_chars": MAX_REVIEW_CHARS},
     )
 
 
 def _rubric_text() -> str:
-    global _rubric_cache
-    if _rubric_cache is not None:
-        return _rubric_cache
-
-    sections: list[str] = []
-    try:
-        for name, url in RUBRIC_SOURCES.items():
-            response = requests.get(url, timeout=20)
-            response.raise_for_status()
-            sections.append(f"# {name.replace('_', ' ').title()}\n{response.text.strip()}")
-    except requests.RequestException as exc:
-        raise ValueError("Could not load the review rubric. Please try again.") from exc
-
-    _rubric_cache = "\n\n".join(sections)
-    return _rubric_cache
+    return RUBRIC_TEXT
 
 
 def _evaluation_prompt(proof_content: str, rubric_text: str) -> str:
-    return f"""You are an expert Lean proof reviewer. Review the Lean source below using the supplied rubric.
+    return f"""You are an expert Lean proof reviewer. Review the complete Lean submission below using the supplied benchmark rubric.
 
 Write a concise, evidence-based evaluation. Do not assess mathematical correctness beyond what is visible in the code. Every reason should point to observable code choices. Do not invent errors, library facts, or theorem intent.
 
@@ -504,7 +516,7 @@ def _parse_evaluation(content: str) -> dict[str, Any]:
         raise ValueError("The model returned an invalid evaluation. Please generate another pair.")
 
     normalized: dict[str, Any] = {}
-    for criterion in (*RUBRIC_SOURCES.keys(), "overall"):
+    for criterion in (*CRITERIA, "overall"):
         item = evaluation.get(criterion)
         if not isinstance(item, dict):
             raise ValueError("The model returned an incomplete evaluation. Please generate another pair.")
@@ -531,7 +543,7 @@ def _local_meta_review_candidates(session: Session) -> list[dict[str, Any]]:
             select(Proof, Question.canonical_key, Question.title).join(
                 Question,
                 Question.id == Proof.question_id,
-            )
+            ).where(Proof.content.startswith(COMPLETE_PREFIX), func.length(Proof.content) <= MAX_REVIEW_CHARS)
         ).all()
     }
     candidates: list[dict[str, Any]] = []
@@ -544,10 +556,16 @@ def _local_meta_review_candidates(session: Session) -> list[dict[str, Any]]:
         if proof_record is None:
             continue
 
+        proof, question_title = proof_record
+        if not proof.content.startswith(COMPLETE_PREFIX):
+            continue
         evaluations: list[dict[str, Any]] = []
         for evaluation_path in sorted(submission_dir.glob("*.txt")):
             try:
-                evaluation = _parse_evaluation(evaluation_path.read_text(encoding="utf-8"))
+                raw = evaluation_path.read_text(encoding="utf-8")
+                evaluation = _parse_evaluation(raw)
+                if json.loads(raw).get("_provenance") != review_provenance(proof.content):
+                    continue
             except (OSError, ValueError):
                 continue
             evaluations.append({"model": evaluation_path.stem, "evaluation": evaluation})
@@ -566,11 +584,25 @@ def _local_meta_review_candidates(session: Session) -> list[dict[str, Any]]:
     return candidates
 
 
-def _meta_review_pair_key(proof_id: int | None, model_a: str, model_b: str) -> tuple[int, str, str] | None:
-    if proof_id is None:
-        return None
-    first_model, second_model = sorted((model_a, model_b))
-    return proof_id, first_model, second_model
+def _candidate_pair_key(candidate, first, second):
+    proof = candidate["proof"]
+    return review_pair_key(proof.id, proof.content, RUBRIC_TEXT,
+                           first["model"], first["evaluation"], second["model"], second["evaluation"])
+
+
+def _session_pair_key(record):
+    return review_pair_key(record.source_proof_id, record.proof_content, record.rubric_text,
+                           record.model_a, record.evaluation_a, record.model_b, record.evaluation_b)
+
+
+def _session_is_current(session: Session, record: MetaReviewSession) -> bool:
+    if record.rubric_text != RUBRIC_TEXT:
+        return False
+    if record.source_kind == "upload":
+        return True
+    proof = session.get(Proof, record.source_proof_id) if record.source_proof_id else None
+    return bool(proof and proof.content.startswith(COMPLETE_PREFIX)
+                and proof.content == record.proof_content)
 
 
 def _generate_anthropic_evaluation(proof_content: str, rubric_text: str) -> tuple[dict[str, Any], str]:
@@ -678,6 +710,10 @@ def build_meta_review(session: Session, user: User, payload: MetaReviewGenerateR
 
     if not proof_content:
         raise ValueError("The Lean proof cannot be empty.")
+    if source_kind == "upload" and any(
+        name == "Submission" or name.startswith("Submission.") for name in lean_imports(proof_content)
+    ):
+        raise ValueError("This upload imports local helpers. Import the complete submission dataset before reviewing it.")
 
     rubric_text = _rubric_text()
     evaluation_a, model_a, evaluation_b, model_b = _generate_evaluation_pair(proof_content, rubric_text)
@@ -723,7 +759,7 @@ def build_random_meta_review(
         raise LookupError("No pre-generated evaluation pairs are available for meta review.")
 
     available_pair_keys = {
-        _meta_review_pair_key(candidate["proof"].id, first["model"], second["model"])
+        _candidate_pair_key(candidate, first, second)
         for candidate in candidates
         for first, second in combinations(candidate["evaluations"], 2)
     }
@@ -735,50 +771,37 @@ def build_random_meta_review(
             .order_by(MetaReviewDraft.updated_at.desc(), MetaReviewDraft.id.desc())
         ).scalars().all()
         for resumable in resumable_sessions:
-            resumable_key = _meta_review_pair_key(
-                resumable.source_proof_id,
-                resumable.model_a,
-                resumable.model_b,
-            )
+            resumable_key = _session_pair_key(resumable)
             if resumable_key in available_pair_keys:
                 return _serialize_meta_review_for_user(session, resumable, user)
 
     excluded_question_id: int | None = None
-    excluded_pair_key: tuple[int, str, str] | None = None
+    excluded_pair_key: tuple | None = None
     if exclude_session_id is not None:
         excluded_session = session.execute(
             select(MetaReviewSession).where(MetaReviewSession.id == exclude_session_id)
         ).scalar_one_or_none()
         if excluded_session is not None:
-            excluded_pair_key = _meta_review_pair_key(
-                excluded_session.source_proof_id,
-                excluded_session.model_a,
-                excluded_session.model_b,
-            )
+            excluded_pair_key = _session_pair_key(excluded_session)
             if excluded_session.source_proof_id is not None:
                 excluded_question_id = session.execute(
                     select(Proof.question_id).where(Proof.id == excluded_session.source_proof_id)
                 ).scalar_one_or_none()
 
     reviewed_pair_keys = {
-        pair_key
-        for proof_id, model_a, model_b in session.execute(
-            select(
-                MetaReviewSession.source_proof_id,
-                MetaReviewSession.model_a,
-                MetaReviewSession.model_b,
-            )
+        _session_pair_key(record)
+        for record in session.execute(
+            select(MetaReviewSession)
             .join(MetaReviewVote, MetaReviewVote.session_id == MetaReviewSession.id)
             .where(MetaReviewVote.user_id == user.id)
-        ).all()
-        if (pair_key := _meta_review_pair_key(proof_id, model_a, model_b)) is not None
+        ).scalars()
     }
 
     available_pairs: list[dict[str, Any]] = []
     for candidate in candidates:
         proof = candidate["proof"]
         for first, second in combinations(candidate["evaluations"], 2):
-            pair_key = _meta_review_pair_key(proof.id, first["model"], second["model"])
+            pair_key = _candidate_pair_key(candidate, first, second)
             if pair_key in reviewed_pair_keys or pair_key == excluded_pair_key:
                 continue
             available_pairs.append({"candidate": candidate, "evaluations": [first, second]})
@@ -808,7 +831,7 @@ def build_random_meta_review(
         source_kind="database",
         source_title=f"{candidate['question_title']} — {proof.title}",
         proof_content=proof.content,
-        rubric_text="Pre-generated with the Proof Arena reuse, naming, documentation, proof-quality, and overall rubrics.",
+        rubric_text=RUBRIC_TEXT,
         evaluation_a=json.dumps(first["evaluation"], ensure_ascii=False),
         evaluation_b=json.dumps(second["evaluation"], ensure_ascii=False),
         model_a=first["model"],
@@ -909,12 +932,13 @@ def build_featured_meta_review(session: Session) -> dict[str, Any]:
         .where(MetaReviewSession.is_featured.is_(True))
         .order_by(MetaReviewSession.id.desc())
     ).scalars().first()
-    if existing is not None:
+    if existing is not None and _session_is_current(session, existing):
         return _serialize_meta_review(existing)
 
     proof = session.execute(
         select(Proof)
-        .where(func.length(func.trim(Proof.content)) > 0)
+        .where(Proof.content.startswith(COMPLETE_PREFIX))
+        .where(func.length(Proof.content) <= MAX_REVIEW_CHARS)
         .order_by(Proof.line_count.asc(), Proof.id.asc())
     ).scalars().first()
     if proof is None:
@@ -949,8 +973,8 @@ def featured_meta_review(session: Session, user: User | None = None) -> dict[str
         .where(MetaReviewSession.is_featured.is_(True))
         .order_by(MetaReviewSession.id.desc())
     ).scalars().first()
-    if record is None:
-        raise LookupError("The featured meta review has not been generated yet.")
+    if record is None or not _session_is_current(session, record):
+        raise LookupError("The featured meta review needs to be regenerated with complete proof context.")
     return _serialize_meta_review_for_user(session, record, user) if user is not None else _serialize_meta_review(record)
 
 
@@ -965,6 +989,8 @@ def save_meta_review_draft(
     ).scalar_one_or_none()
     if record is None:
         raise KeyError("Unknown meta-review session.")
+    if not _session_is_current(session, record):
+        raise ValueError("This review uses older proof context or guidelines. Load a new pair.")
     submitted = session.execute(
         select(MetaReviewVote).where(
             MetaReviewVote.session_id == record.id,
@@ -1012,6 +1038,8 @@ def save_meta_review_selection(
     ).scalar_one_or_none()
     if record is None:
         raise KeyError("Unknown meta-review session.")
+    if not _session_is_current(session, record):
+        raise ValueError("This review uses older proof context or guidelines. Load a new pair.")
     vote = session.execute(
         select(MetaReviewVote).where(
             MetaReviewVote.session_id == record.id,

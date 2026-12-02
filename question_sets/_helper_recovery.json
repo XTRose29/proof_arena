@@ -1,0 +1,89 @@
+{
+  "archive_commit": "47c9b74d65f7fd45486b0101d64cb17add70c3d3",
+  "incomplete_submissions": {
+    "banach_alaoglu_bourbaki/Morgan-Griffiths__GPT-5.6__issue606__Morgan-Griffiths_25f682c5be2f9770bc3c9ec197eec218__061d2d2ef307.lean": [
+      "Submission.Helpers"
+    ],
+    "bauer_extreme_point_uniqueness/Morgan-Griffiths__GPT-5.6__issue607__Morgan-Griffiths_64f5344ff64616ecc9c7131b33f9989e__764267419b97.lean": [
+      "Submission.Helpers"
+    ],
+    "boone_higman_embedding/Morgan-Griffiths__GPT-5.6__issue608__Morgan-Griffiths_3c5d89f05eafef6dc114d92a1e4d95a9__65af68184fe5.lean": [
+      "Submission.Helpers"
+    ],
+    "boone_higman_simple/Morgan-Griffiths__GPT-5.6__issue609__Morgan-Griffiths_214e146d1fcd8773c5b1e6cd88bdb0de__73caf238a3e1.lean": [
+      "Submission.Helpers"
+    ],
+    "brauer_character_in_cyclotomic/Morgan-Griffiths__GPT-5.6__issue610__Morgan-Griffiths_5adae5ecbe042f4af8ff161c19130718__731503ba44fd.lean": [
+      "Submission.Helpers"
+    ],
+    "brauer_fowler/Morgan-Griffiths__GPT-5.6__issue611__Morgan-Griffiths_3ba76fbd347bd915ff400e31402617e1__4f31035adedc.lean": [
+      "Submission.Helpers"
+    ],
+    "compact_group_semisimple/Morgan-Griffiths__GPT-5.6__issue612__Morgan-Griffiths_29ea9d24ba2fec3771fd5f5e8b7635ed__9a33b713eaf0.lean": [
+      "Submission.Helpers"
+    ],
+    "exists_nonisotopic_link/Morgan-Griffiths__GPT-5.6__issue691__Morgan-Griffiths_f256ad4d78f9bb5649d8a52a1f2a4d56__aab228f3ab4d.lean": [
+      "Submission.Helpers"
+    ],
+    "fang_xia_tiling_partition_transitive/Morgan-Griffiths__GPT-5.6__issue692__Morgan-Griffiths_d36712362b2f41b41a87a49100ef8cdd__269baf4059a4.lean": [
+      "Submission.Helpers"
+    ],
+    "finite_graph_ramsey_theorem/Morgan-Griffiths__GPT-5.6__issue613__Morgan-Griffiths_99767ba4d2e88708ce9b70b690509719__151e5ddffa73.lean": [
+      "Submission.Helpers"
+    ],
+    "furstenberg_topological/Morgan-Griffiths__GPT-5.6__issue614__Morgan-Griffiths_a06c4da996c1e02a0e72c8119117ce4e__90fbd330586b.lean": [
+      "Submission.Helpers"
+    ],
+    "gauss_wantzel_constructible_polygon/Morgan-Griffiths__GPT-5.6__issue693__Morgan-Griffiths_f3f0a9f626c34b424579e80a45cd7283__3111c22d3f29.lean": [
+      "Submission.Helpers"
+    ],
+    "koszul_formula/Morgan-Griffiths__GPT-5.6__issue615__Morgan-Griffiths_8a4017b23fb42306a9aa770842982639__db914ee50d47.lean": [
+      "Submission.Helpers"
+    ],
+    "lidskii_last/Morgan-Griffiths__GPT-5.6__issue616__Morgan-Griffiths_a21fc47d6f492abd13e6957f13910414__9b7f84fedb04.lean": [
+      "Submission.Helpers"
+    ],
+    "lindemann/Morgan-Griffiths__GPT-5.6__issue617__Morgan-Griffiths_deadfcf9d6e7a188fdec33c27e079729__c1a511ed44ed.lean": [
+      "Submission.Helpers"
+    ],
+    "lp_maximum_principle/Morgan-Griffiths__GPT-5.6__issue697__Morgan-Griffiths_e910a41543dbc28daaccd33bb32c65fd__2720e6deee9b.lean": [
+      "Submission.Helpers"
+    ],
+    "mem_convexHull_finset_extremePoints_of_mem_compact_convex/Morgan-Griffiths__GPT-5.6__issue618__Morgan-Griffiths_67c4cbeca2d3a7346c826ca7d182d9d4__02cc9f15e315.lean": [
+      "Submission.Helpers"
+    ],
+    "monge_kantorovich/Morgan-Griffiths__GPT-5.6__issue619__Morgan-Griffiths_db45800bb5a0ea2810c0bbb455d802c3__e15345ad3305.lean": [
+      "Submission.Helpers"
+    ],
+    "morley_theorem/Morgan-Griffiths__GPT-5.6__issue703__Morgan-Griffiths_9930e79d4171e6a3f1291fec2d8450dc__7a3787b5be04.lean": [
+      "Submission.Helpers"
+    ],
+    "mulCayley_connected_iff_closure_eq_top/Morgan-Griffiths__GPT-5.6__issue620__Morgan-Griffiths_c3190745d7e99c5759588c981477eb62__4bea25dea4d3.lean": [
+      "Submission.Helpers"
+    ],
+    "oppenheim_inequality/Morgan-Griffiths__GPT-5.6__issue704__Morgan-Griffiths_0db860bef27b738b80454f4a8c50249e__d16c718b3406.lean": [
+      "Submission.Helpers"
+    ],
+    "pascal/Morgan-Griffiths__GPT-5.6__issue621__Morgan-Griffiths_ccde85f22fc4d6961b2241875c7ae72c__172776c4d516.lean": [
+      "Submission.Helpers"
+    ],
+    "pell_solution_convergent/Morgan-Griffiths__GPT-5.6__issue622__Morgan-Griffiths_57454342e110f1f6d3fa0fb1ca384944__0fc7774e6646.lean": [
+      "Submission.Helpers"
+    ],
+    "permute_to_unimodal/Morgan-Griffiths__GPT-5.6__issue698__Morgan-Griffiths_5c7eff24be4c5f746cb9986db767bfbd__a30a0bfd0d0a.lean": [
+      "Submission.Helpers"
+    ],
+    "posSemidef_map_exp/Morgan-Griffiths__GPT-5.6__issue705__Morgan-Griffiths_7fc3af3784b848cf840a957fd73d7ed0__bf98451d9823.lean": [
+      "Submission.Helpers"
+    ],
+    "sturm/Morgan-Griffiths__GPT-5.6__issue623__Morgan-Griffiths_f25d92dc77b9dc55b5996f5bd8cee03c__9b9b408a36de.lean": [
+      "Submission.Helpers"
+    ],
+    "substInv_X_sub_X_sq_eq_catalan/Morgan-Griffiths__GPT-5.6__issue624__Morgan-Griffiths_71eeb5ba681cde3561b6f966a90a660f__dc991b32fcdc.lean": [
+      "Submission.Helpers"
+    ],
+    "trace_cayley_hamilton_newton/Morgan-Griffiths__GPT-5.6__issue625__Morgan-Griffiths_8f516932d0cdadccff14f619865d1608__c072ed0afa44.lean": [
+      "Submission.Helpers"
+    ]
+  }
+}

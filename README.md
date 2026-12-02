@@ -103,6 +103,7 @@ The current backend schema is proof-only:
 - `questions`
 - `proofs`
 - `preference_evaluations`
+- `preference_evaluation_sources` (immutable source snapshots for human comparisons)
 - `preference_votes`
 - `users`
 - `auth_tokens`
@@ -281,6 +282,78 @@ If you use a pooled Neon connection string, keep the parameters Neon provides.
 - After importing `question_sets/`, the UI will start serving real comparisons
 
 ## Notes
+
+### Complete-submission review repair
+
+Proof Arena now reviews the entry file **and its transitive `Submission.*` imports**
+as one submission. Helpers live in `question_sets/<problem>/<entry-stem>_support/`
+with their original `Submission/...` paths. They are never counted as separate
+proofs. `-- File: ...` comments separate the modules in the reading view; the
+combined text is not intended to compile as a single Lean module.
+
+The restored files come from archive commit
+`47c9b74d65f7fd45486b0101d64cb17add70c3d3`. The recovery script checks the entry
+source against that commit before recovering its dependencies, and refuses to
+overwrite differing local helpers. To reproduce the recovery from a full clone:
+
+```bash
+python3 -m scripts.restore_submission_helpers --dry-run
+python3 -m scripts.restore_submission_helpers
+```
+
+`question_sets/_helper_recovery.json` lists 28 submissions whose helper imports
+are missing even in the archive. They remain stored for audit but are withheld
+from comparisons and model generation. Do not replace unknown helpers with empty
+files. Complete bundles over `MAX_REVIEW_CHARS` (200,000 characters, defined in
+`app/review_policy.py`) are also withheld from single-pass review; they need a
+separate large-proof review workflow. Source is never silently truncated.
+
+The model rubric is now pinned in `app/review_policy.py`, with corresponding
+instructions on the page. Required benchmark theorem names, statements,
+namespaces, and forwarding wrappers are not quality defects. Review the actual
+helper reasoning, and distinguish submission-local helpers from existing library
+results. External library rubrics linked in the UI are background references.
+
+**Rollout (run with the deployment's existing environment configuration):**
+
+1. Back up the database with `python3 -m scripts.export_backend_database` to a
+   private location. Keep the backup outside the repository's published export.
+2. Before directing evaluators to the updated app, run
+   `python3 -m scripts.import_question_sets`. It adds the source-snapshot table,
+   captures the old source for existing human comparisons before refreshing
+   proofs, and preserves proof IDs when updating the existing dataset.
+3. Check pending model requests without spending API credits:
+   `python3 -m scripts.generate_meta_review_evaluations --existing-only --dry-run`.
+4. Regenerate the previously generated submission/model combinations with
+   `python3 -m scripts.generate_meta_review_evaluations --existing-only`.
+   This requires the configured Cornell gateway credentials. Use `--model` to
+   restrict the run to a supported reviewer model. Publish the resulting review
+   files along with the app. Generate the featured review separately with
+   `python3 -m scripts.pregenerate_featured_meta_review` if that endpoint is used.
+5. Deploy and have evaluators reload the page. Verify that a helper-backed example
+   displays both the entry point and the helper implementation.
+
+Each generated evaluation records source/rubric hashes and policy version in
+`_provenance`. Existing files without matching provenance are stale, are not served
+as current reviews, and are regenerated instead of silently reused. Replacement
+reviews archive their prior bytes in a sibling `history/` directory. Historical
+database meta-review sessions, drafts, and votes retain their original source and
+evaluation text; their pair identity includes the source, rubric, and review
+contents, so an old vote does not suppress a newly generated pair. Before new
+reviews are generated and published, Meta Reviewer deliberately reports no
+current pairs instead of showing the old wrapper-only evaluations.
+
+New human comparison requests include `sourceHash` on both proof references;
+stale browser submissions are rejected. Their exact displayed source is stored
+in `preference_evaluation_sources`. Legacy snapshots are captured from the source
+present at migration time; if a proof was already changed before this repair,
+that earlier historical version cannot be reconstructed automatically.
+
+Regression checks (no model requests or production database access):
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 - Do not commit `.env`
 - Do not expose PostgreSQL directly to the public internet unless necessary
