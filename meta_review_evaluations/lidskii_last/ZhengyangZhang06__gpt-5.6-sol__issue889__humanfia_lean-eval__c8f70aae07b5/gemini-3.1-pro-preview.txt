@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem `lidskii_last` is an unnecessary thin wrapper that duplicates `Helpers.lidskii_last_proof`."
+    "verdict": "strong",
+    "reason": "The submission excellently leverages Mathlib's linear algebra and matrix libraries, including Euclidean spaces, positive semidefinite properties, and existing eigenspace API, avoiding unnecessary reinvention."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name `lidskii_last` is acceptable as it identifies a known mathematical theorem (Lidskii's inequality)."
+    "verdict": "strong",
+    "reason": "Helper lemmas and definitions have highly descriptive, Mathlib-style names that clearly indicate their precise mathematical content."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file is missing a module docstring, and the main public theorem `lidskii_last` is completely undocumented."
+    "reason": "With the exception of a single module docstring, the submission entirely lacks explanatory comments and docstrings for its numerous complex definitions (like the decomposition strategy) and helper lemmas."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is a robust, single-line delegation to a helper lemma, though this highlights the wrapper nature of the declaration."
+    "verdict": "strong",
+    "reason": "The proof is exceptionally well-structured, systematically decomposing the problem into rank-one matrix updates and carefully bounding eigenvalue variations using robust, maintainable tactic blocks."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code lacks necessary module and theorem docstrings and introduces an unnecessary thin wrapper around an existing helper lemma."
+    "verdict": "adequate",
+    "reason": "The mathematical decomposition and proof engineering are outstanding, but the complete absence of documentation makes the dense sequence of non-trivial helper definitions difficult for a reader to digest."
   },
-  "summary": "The file is completely undocumented and acts as a thin wrapper delegating directly to a helper lemma."
+  "summary": "A highly robust and beautifully structured rank-one decomposition proof that suffers only from a lack of explanatory docstrings.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "9488354ed2df5630ee77dd152dc23428de0cb84acdcc7f0ab7a9c9c1d18eb5c5",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

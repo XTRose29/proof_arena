@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a thin wrapper that directly duplicates Helpers.not_H1_closedComplemented without adding value."
+    "verdict": "strong",
+    "reason": "Excellent leverage of Fourier analysis and measure theory libraries. Local abstractions like rotate, sawFunctional, and averagedFunctional are well-designed and reused systematically throughout the proof, avoiding duplication."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name describes the conclusion using standard terminology for the ClosedComplemented property."
+    "verdict": "strong",
+    "reason": "Helper names are clear, descriptive, and consistent (e.g., rotate, mode, sawtooth, ambientProjection). The Submission.Helpers namespace appropriately organizes the auxiliary lemmas."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "Public theorem H1_not_closedComplemented lacks a docstring explaining what H1 is and the significance of it not being closed complemented."
+    "verdict": "adequate",
+    "reason": "Key definitions like rotate and sawtooth have helpful docstrings. While some complex definitions could benefit from more explanation, the code is largely self-documenting through clear naming and structure."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "Proof is a single robust exact application of the helper lemma, free of brittle rewrite chains or undocumented definitional equality."
+    "reason": "Proofs are systematically decomposed into reusable lemmas with robust reasoning via calc blocks and filter_upwards. The main argument proceeds through well-defined intermediate results, culminating in a clean contradiction via norm inequalities and harmonic series growth."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The submission introduces an unnecessary wrapper theorem without documentation, despite a clean proof."
+    "verdict": "strong",
+    "reason": "A well-engineered solution that efficiently builds the necessary Fourier analytic infrastructure and applies it to prove the non-complementedness of H1 via a Fejér kernel argument. The thin entry point appropriately delegates to substantial, carefully structured helpers."
   },
-  "summary": "Unnecessary duplication of a helper lemma with missing documentation."
+  "summary": "Strong proof engineering with systematic abstractions, efficient library reuse, and a clear Fejér kernel strategy for establishing the non-complementedness result.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "cc5807297470b977e3717809f48b60addd9b06052f108fe7901abc693a036a08",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

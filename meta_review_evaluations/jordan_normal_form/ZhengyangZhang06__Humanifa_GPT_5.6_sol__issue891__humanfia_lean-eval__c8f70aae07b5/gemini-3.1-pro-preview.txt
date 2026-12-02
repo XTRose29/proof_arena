@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "Appropriately delegates the main proof to a helper lemma without duplicating logic."
+    "reason": "The submission makes excellent use of Mathlib's linear algebra API, including direct sums, generalized eigenspaces, and quotient modules, avoiding unnecessary reinvention."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name describes the conclusion well and aligns with the expected mathematical result, although the linter will enforce the Lean 4 casing convention."
+    "verdict": "strong",
+    "reason": "Helper lemmas and definitions are named clearly and consistently with Mathlib conventions, such as `nilpotentChainBasisOfPowEqZero` and `extendChainIndexEquiv`."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file lacks a module docstring, and the main public theorem `jordan_normal_form` is missing a docstring explaining what it asserts."
+    "verdict": "adequate",
+    "reason": "Key structures and theorems have clear docstrings explaining their purpose. However, the lengthy and complex inductive proof in `nilpotentChainBasisOfPowEqZero` would benefit from inline comments explaining the steps of the quotient and lifting construction."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a direct, robust one-line application of the helper lemma."
+    "reason": "The proof is exceptionally well-structured. It isolates tedious index equivalences into separate lemmas, introduces a highly effective `NilpotentChainBasis` abstraction, and uses `omega` to robustly handle index arithmetic."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The logic and delegation are sound, but the required file-level and theorem-level documentation is completely missing."
+    "verdict": "strong",
+    "reason": "This is a high-quality submission that tackles a complex linear algebra result through careful decomposition, strong abstractions, and effective use of the existing library."
   },
-  "summary": "Solid proof delegation but missing all documentation."
+  "summary": "A highly robust and well-decomposed proof that effectively leverages Mathlib's linear algebra API and cleanly isolates index arithmetic.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d91c035f3c2719322718fd2f9e539fa6bcba9b6488895615ca4c570d74940af",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a very thin wrapper around `burnside_solvable`, adding only `Fintype.card` to `Nat.card` conversion and local `Fact` instances. Its extra `hpq` argument is not used to strengthen or enable the call, so the wrapper's distinct API value is unclear."
+    "verdict": "adequate",
+    "reason": "The submission makes extensive use of Mathlib APIs for finite groups, characters, cyclotomic fields, induction, and solvability. However, `Module.End.exists_zeta_pow_eigenProjections` visibly reproduces much of the eigenprojection construction already present in the supplied `ClassFunction.lean`, even though the comments explain the local-scoping rationale."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name describes the stated finite-group cardinality hypothesis and the `IsSolvable` conclusion. It does not overstate the result or introduce nonstandard notation."
+    "verdict": "strong",
+    "reason": "Author-chosen theorem and helper names are generally descriptive and consistently namespace-qualified, such as `exists_eq_pow_mul_pow_of_dvd`, `classMulCoeff_eq`, and `eq_smul_one_of_trace_eq_mul_finrank`."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The source has no module docstring, and the new public theorem has no docstring explaining that it is the `Fintype.card` formulation of Burnside solvability."
+    "verdict": "strong",
+    "reason": "The files include substantial module-level roadmaps, stage descriptions, proof outlines, and targeted docstrings for major definitions and theorems. Comments also identify deliberate local duplication and implementation-sensitive steps."
   },
   "proof_quality": {
-    "verdict": "needs_work",
-    "reason": "The proof is short and directly invokes `burnside_solvable`, but `have _ := hpq` is dead code and exposes that the `hpq` hypothesis is unused. Remove the redundant hypothesis and placeholder, or use it if it is genuinely required by the intended statement."
+    "verdict": "adequate",
+    "reason": "The proof is decomposed into named analytic, character-theoretic, and group-theoretic helpers, with the entry theorem delegating cleanly to `burnside_solvable`. Maintainability is somewhat reduced by the large duplicated eigenprojection proof and by implementation-sensitive reasoning explicitly noted as relying on `rfl` in the Schur–Zassenhaus helper."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The implementation is concise, but it adds an undocumented near-wrapper with an unused assumption; the API and proof should be simplified or justified."
+    "verdict": "adequate",
+    "reason": "This is a well-documented, extensively structured submission with substantial local infrastructure and clear staged decomposition. The main visible weakness is avoidable-looking duplication of a long foundational construction, despite the stated scoping justification."
   },
-  "summary": "A concise adapter proof, but the unused distinct-prime assumption and missing documentation should be addressed."
+  "summary": "Strong documentation and organization, with adequate reuse and maintainability due to a large locally duplicated proof.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6807e4c3a8d86897ad03a016dbb7e3d039f7a02f7c6e3c09ff22949795e835b2",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

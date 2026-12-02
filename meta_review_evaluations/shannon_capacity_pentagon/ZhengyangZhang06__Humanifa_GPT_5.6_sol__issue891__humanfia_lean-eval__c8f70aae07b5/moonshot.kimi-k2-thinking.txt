@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "adequate",
-    "reason": "Delegates to a helper lemma, but the thin wrapper may be unnecessary duplication if the helper has the same signature."
+    "reason": "Uses library lemmas for core reasoning but defines several private lemmas for basic properties like sqrt_five_sq that may duplicate existing results."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "Name clearly describes the conclusion using standard mathematical terminology without overstatement."
+    "reason": "Helper names like independent_card_le_sqrt_five_pow and lovaszVec are descriptive; Greek symbols follow mathematical convention."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "Missing module docstring for the substantive file and docstring for the public theorem."
+    "reason": "No explanatory comments or module docstrings describe the overall proof strategy or the purpose of key constructions like τ, ρ, δ or the tensor product method."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "Single robust `exact` step avoids brittle chains, definitional hacks, and cleanly delegates to a helper."
+    "reason": "Well-decomposed into focused lemmas with robust automation; case analysis and limit arguments are clearly structured."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Missing required documentation is a clear violation; other aspects are solid but the thin wrapper pattern warrants scrutiny."
+    "verdict": "adequate",
+    "reason": "The proof is complete and well-structured, but lacks essential documentation to explain the mathematical strategy and construction details."
   },
-  "summary": "Concise proof with good naming but missing required documentation."
+  "summary": "Complete Lovász theta function proof lacks explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "290b88ad756f74cc6f876b2146dd62447c7e5f972dc5c1456db174ab4b7721cf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

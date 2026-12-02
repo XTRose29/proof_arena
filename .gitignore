@@ -47,3 +47,4 @@ meta_review_evaluations/**/*.tmp
 .DS_Store
 .idea/
 .vscode/
+.vercel

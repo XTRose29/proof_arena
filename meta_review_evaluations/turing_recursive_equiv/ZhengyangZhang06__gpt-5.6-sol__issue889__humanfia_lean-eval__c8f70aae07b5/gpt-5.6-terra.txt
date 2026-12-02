@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "`turing_recursive_equiv` is a thin public wrapper that merely combines `Helpers.Forward.tm2_of_computable` and `Helpers.Machine.computable_of_tm2` into an iff; the source shows no additional construction or API use justifying the parallel declaration."
+    "verdict": "strong",
+    "reason": "The submission makes extensive, targeted use of Mathlib and Turing/Computability interfaces, including `Primrec`, `Partrec`, `StateTransition`, `TM2`, and existing Partrec-to-TM2 machinery. It also introduces local abstractions such as packed configurations and restricted/wrapper machines rather than repeating the final equivalence proof at the entry point."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The theorem name identifies an equivalence concerning Turing computability and does not overstate the iff conclusion. No new notation is introduced."
+    "verdict": "strong",
+    "reason": "Author-chosen helper names such as `packedStep`, `unpack_runStmt`, `liftEvalCfg`, `wrapperProgram`, and `total_reaches` consistently describe their roles. The `Raw*`, `packed*`, and `wrap*` prefixes clearly distinguish representations and translation stages."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The supplied source contains no module docstring and the public theorem `turing_recursive_equiv` has no docstring."
+    "verdict": "adequate",
+    "reason": "The key finite-symbol encoding has a useful docstring, and the code structure and names make many intermediate constructions readable. Most of the substantial simulation and wrapper machinery is undocumented, however, so readers must infer the larger proof phases from implementation details."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is short and direct: it constructs each implication using the imported forward and reverse lemmas, without brittle rewriting or undocumented definitional-equality manipulation."
+    "reason": "The proof is decomposed into focused private definitions and lemmas for primitive recursiveness, simulation correctness, reachability, and input/output wrapping. The public theorem is a thin, clear composition of the two substantive helper results, while the helpers explicitly establish their representation invariants through lemmas such as `unpack_step`, `lift_evalStep`, and `total_reaches`."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The implementation is clean, but it adds an undocumented public iff wrapper over two existing imported results without visible justification for the duplicate API."
+    "verdict": "strong",
+    "reason": "This is a well-structured complete submission with substantial visible reasoning behind both directions of the equivalence. Its main limitation is sparse high-level commentary for the large helper developments, not a lack of decomposition or explicit proof support."
   },
-  "summary": "A concise proof, but the public wrapper should be justified or avoided and documented."
+  "summary": "Strong modular proof engineering with clear representation layers and effective library reuse; additional high-level documentation would improve navigability.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "bf6385632bba5b8d2239f8d6f17e7d5f33f6c7421c2f19b94748bced0de8667b",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

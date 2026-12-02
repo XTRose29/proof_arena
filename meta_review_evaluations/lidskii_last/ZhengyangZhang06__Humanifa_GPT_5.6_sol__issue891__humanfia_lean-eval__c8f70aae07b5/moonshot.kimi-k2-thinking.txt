@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "Theorem is a thin wrapper around unverified helper lemma; need to inspect Helpers.lidskii_last_proof to confirm it doesn't duplicate Mathlib's Lidskii inequality results"
+    "verdict": "strong",
+    "reason": "Appropriate use of Mathlib abstractions and local helper lemmas. The proof builds on library definitions for inner products, eigenbases, and Hermitian matrices without unnecessary duplication."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "Name 'lidskii_last' is nonstandard and fails to describe the conclusion (sum of absolute eigenvalue differences bounded by sum of entrywise norms) using Mathlib naming conventions"
+    "verdict": "adequate",
+    "reason": "Helper names are descriptive but some are overly long and lack consistency in abbreviation (e.g., 're_inner' vs 're_inner_apply'). The benchmark namespace is respected."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "Missing module docstring for the file and docstring for the public theorem; documentation is required for non-obvious results"
+    "reason": "Only a brief module comment exists. The complex decomposition strategy and many intermediate constructions lack explanatory docstrings or proof overviews."
   },
   "proof_quality": {
     "verdict": "adequate",
-    "reason": "Proof is a clean one-line delegation, but relies entirely on an uninspectible helper lemma whose robustness cannot be assessed"
+    "reason": "Well-structured decomposition with clear lemma dependencies, but some proofs are overly verbose (e.g., offPart_apply) and use non-standard tactics like 'module'. Could benefit from more factorization."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Unverified potential duplication, unclear naming, and complete lack of documentation"
+    "verdict": "adequate",
+    "reason": "The submission demonstrates a solid proof strategy using rank-one decomposition, but is held back by minimal documentation and some complexity in key proofs."
   },
-  "summary": "Undocumented wrapper theorem with unclear name; verify helper content for Mathlib duplication"
+  "summary": "Sophisticated rank-one decomposition proof with good library reuse, but needs more documentation and proof simplification.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "9488354ed2df5630ee77dd152dc23428de0cb84acdcc7f0ab7a9c9c1d18eb5c5",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The proof does not re-derive anything; it assembles the iff directly from two already-proved directional lemmas, Helpers.Forward.tm2_of_computable and Helpers.Machine.computable_of_tm2, which is the expected way to combine existing results."
+    "reason": "The submission makes heavy, appropriate use of Mathlib's Primrec/Partrec/TM2 infrastructure (e.g. Primrec.dom_finite, Primrec.list_rec, StateTransition.eval/Reaches, PartrecToTM2) and builds local abstractions (Symbol, PackedCfg, Label, Tape, wrapStacks) rather than re-deriving low-level facts; the only visible duplication is a small `cfg_ext` lemma restated identically in both Helpers.lean and Forward.lean."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The theorem states a plain `↔` (propositional equivalence) but is named with 'equiv', a term Mathlib reserves for the `Equiv` bijection structure; the standard Mathlib convention for `P ↔ Q` results is a `_iff` suffix, which better matches the statement and avoids the misleading suggestion of an `Equiv`/bijective correspondence."
+    "verdict": "strong",
+    "reason": "Helper names follow a consistent, descriptive scheme (encode/decode, pack/unpack, scan/restore reaches, runStmt/runLabel, wrapStmt/wrapEvalCfg) that mirrors the underlying operations and makes the two long proof pipelines easy to follow."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file has no module docstring explaining what this equivalence file provides, and the main theorem `turing_recursive_equiv` itself has no docstring despite being the file's sole public declaration."
+    "reason": "Only a couple of docstrings exist (on `finitePrimcodable` and `Symbol`); the large majority of the nontrivial constructions (runStmt, the wrapper machine's Tape/Label encoding, the scan/restore phases) carry no explanation of the overall strategy, leaving readers to reconstruct intent from code alone."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is short, uses `constructor`/`exact`/`rintro` cleanly to dispatch each direction via a single named lemma, with no `change`/`show`, brittle rewrite chains, or undocumented defeq tricks."
+    "reason": "Both directions are decomposed into many focused lemmas with structural induction over TM2 statements/labels, explicit primitive-recursiveness proofs for each step, and careful bisimulation-style correctness lemmas (unpack_step, wrapper_step_eval, semiconj_unpack) connecting the constructed machines back to the target semantics."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The mathematical assembly and proof are clean and reuse existing lemmas well, but the file lacks any documentation and the theorem name's use of 'equiv' for a mere `↔` statement is inconsistent with Mathlib naming conventions."
+    "verdict": "adequate",
+    "reason": "The mathematical engineering (reuse of library machinery, consistent naming, and detailed, well-decomposed proofs) is strong, but the near-total lack of explanatory comments across two substantial files is a real documentation gap that keeps the overall submission from being rated at the top tier."
   },
-  "summary": "Solid, minimal proof that reuses existing directional lemmas, but the file needs a module/theorem docstring and a name better reflecting that the result is an `Iff`, not an `Equiv`."
+  "summary": "A substantively engineered two-direction equivalence proof with good library reuse, consistent naming, and careful decomposition, but it is thinly documented given its complexity.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "bf6385632bba5b8d2239f8d6f17e7d5f33f6c7421c2f19b94748bced0de8667b",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

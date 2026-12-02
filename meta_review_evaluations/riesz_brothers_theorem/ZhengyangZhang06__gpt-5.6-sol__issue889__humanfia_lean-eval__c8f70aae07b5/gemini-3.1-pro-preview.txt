@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The file acts as a wrapper to surface a main theorem from a helper module, which is acceptable for submission structuring as long as the underlying work is correctly attributed."
+    "verdict": "strong",
+    "reason": "The submission makes excellent use of Mathlib's measure theory, Lp spaces, and inner product spaces, building appropriate local abstractions to fill gaps."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name 'riesz_brothers_theorem' accurately describes the established mathematical result being proved."
+    "verdict": "strong",
+    "reason": "Names are highly descriptive and mathematically standard (e.g., `futureSubspace`, `wanderingVector`, `unitaryPart`), adhering well to Lean 4 naming conventions."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file lacks a module docstring, and the main public theorem 'riesz_brothers_theorem' is completely undocumented."
+    "reason": "The submission contains absolutely no docstrings or explanatory comments to guide the reader through the highly non-trivial functional analytic arguments."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is a direct and robust delegation to the underlying helper theorem."
+    "verdict": "strong",
+    "reason": "The proof is beautifully decomposed into manageable, logically coherent lemmas. The use of Wold decomposition techniques is formalized robustly and cleanly."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code requires a module docstring and a descriptive docstring for the main theorem before it can be approved."
+    "verdict": "strong",
+    "reason": "Despite the complete lack of documentation, the mathematical formalization is exceptionally well-structured, breaking a deep theorem into natural, maintainable components."
   },
-  "summary": "Please add appropriate documentation for both the file and the public theorem."
+  "summary": "An impressive and highly structured formalization of the Riesz brothers theorem using Wold decomposition, though completely lacking in documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "44777d0593da099ad854e944d1610e8778cd59103a756f451a2b950da2a878d6",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

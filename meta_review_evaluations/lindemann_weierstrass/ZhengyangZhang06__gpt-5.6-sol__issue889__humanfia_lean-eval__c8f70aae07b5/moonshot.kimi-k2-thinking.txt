@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "strong",
-    "reason": "The theorem directly reuses an existing result `algebraicIndependent_exp_of_algebraic` from `Submission.Final`, applying it without any reproof or unnecessary wrapper."
+    "verdict": "adequate",
+    "reason": "The code reuses Mathlib’s AddMonoidAlgebra, Finsupp, and linear independence lemmas where possible, but defines many domain‑specific abstractions (exponentHom, groupPolynomial, orbitProduct, etc.) that could potentially be expressed with existing library constructs, leading to some avoidable custom setup."
   },
   "naming": {
-    "verdict": "strong",
-    "reason": "The name `lindemann_weierstrass` correctly identifies this as the classic theorem, matching mathematical convention and matching the strength of the statement."
+    "verdict": "adequate",
+    "reason": "Most helper names (algebraicIndependent_exp_of_integral, mapAut, orbitProduct, no_relation_of_integral, etc.) are descriptive and consistent. A few names are overly generic (reflect, moment) and the distinction between ‘integral’ and ‘galois’ variants could be clearer, but overall nomenclature aids readability."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "No docstring is provided for the theorem, even though it is a major result. A brief description would help readers understand its statement and connection to the Lindemann-Weierstrass theorem."
+    "reason": "The submission contains virtually no comments or docstrings. The multi‑stage structure (Final, Galois, Helpers) is not explained, making it difficult for readers to follow the high‑level design without reverse‑engineering the proofs."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is a single line applying the existing lemma, which is robust and avoids any brittle chains or undocumented definitional equalities."
+    "verdict": "adequate",
+    "reason": "The proof is broken into many intermediate lemmas that isolate algebraic manipulations and Galois‑invariance arguments. However, many proofs are dense with manual simp/dsimp calls, custom manipulations, and high heartbeat limits, indicating fragility. Better factoring and heavier use of library automation would improve maintainability."
   },
   "overall": {
-    "verdict": "strong",
-    "reason": "The code correctly identifies and applies the existing result with appropriate naming, though it lacks documentation for such a significant theorem."
+    "verdict": "adequate",
+    "reason": "The submission successfully implements the Lindemann‑Weierstrass theorem with a clear entry point and a well‑structured reduction to the Galois‑theoretic core. It makes sensible use of existing abstractions but could benefit from more library reuse, documentation, and cleaner proof automation to reach a ‘strong’ rating."
   },
-  "summary": "Correctly reuses existing result but needs documentation."
+  "summary": "A solid but heavy implementation of the Lindemann‑Weierstrass theorem, with minimal documentation and some custom abstractions that could be streamlined.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d1d5515085a166469a0912a61859afc0f722dff088203dcaaf4ab8ef0f6c99c",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

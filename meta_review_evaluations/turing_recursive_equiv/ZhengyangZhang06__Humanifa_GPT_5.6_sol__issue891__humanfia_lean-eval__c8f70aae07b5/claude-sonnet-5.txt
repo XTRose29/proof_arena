@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The theorem is a thin composition of two already-proved directional lemmas (Helpers.Forward.tm2_of_computable and Helpers.Machine.computable_of_tm2); this is legitimate assembly rather than duplication, though it cannot be fully verified without seeing whether an equivalent iff already exists in the Helpers files."
+    "verdict": "strong",
+    "reason": "The submission makes heavy use of Mathlib's Primrec/Partrec combinator library and reuses the existing Turing.PartrecToTM2 infrastructure (tr, codeSupp, trNormal, trList, trPosNum/trNum) rather than re-deriving TM2 simulation from scratch, though a near-identical `cfg_ext` lemma is duplicated verbatim across Helpers.lean and Forward.lean."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name 'turing_recursive_equiv' does not read as an iff conclusion and 'equiv' risks confusion with Mathlib's `Equiv` structure; a name like `computable_iff_tm2Computable` would better describe the stated biconditional."
+    "verdict": "strong",
+    "reason": "Helper names such as topCode, popCode, decodeStack, runStmt, unpack, wrapStmt, evalStep, tapeContents, and incBits are descriptive and used consistently with their role in the simulation, aiding readability of an intricate construction."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring explaining the file's purpose and no docstring on the main theorem, despite it being the file's central result."
+    "reason": "Only a handful of top-level doc comments exist (e.g. on finitePrimcodable and Symbol); the bulk of the nontrivial private definitions and lemmas in both Helpers.lean and Forward.lean (e.g. Label, Tape, wrapperProgram, restrictStmt, wrap_restrictStmt) carry no explanation of their role in the overall simulation architecture."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is short, uses `constructor`/`rintro`/`exact` cleanly to dispatch each direction to existing lemmas, with no brittle rewriting chains or undocumented defeq tricks."
+    "reason": "Both directions are broken into many small, well-scoped lemmas (primrec-ness of stack/bit operations, unpack/decode correctness, Reaches/EvalsTo lifting lemmas) proved by structural induction on statements/lists, which is a robust and maintainable decomposition for a genuinely complex equivalence proof; the one-line entry theorem in Submission.lean is a reasonable thin wrapper over this substantial work."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof itself is clean and reuses existing lemmas well, but the file lacks any documentation and the theorem name does not clearly convey the biconditional it proves."
+    "verdict": "adequate",
+    "reason": "The mathematical engineering (reuse of library combinators and PartrecToTM2 infrastructure, fine-grained lemma decomposition, consistent naming) is solid, but the near-total absence of explanatory comments for a construction of this complexity is a real shortcoming that keeps the submission from the top tier."
   },
-  "summary": "A concise, well-composed proof let down by missing documentation and an imprecise name for an iff statement."
+  "summary": "A substantial, well-decomposed two-directional equivalence proof that reuses Mathlib's recursion-theory and TM2 machinery effectively, let down mainly by very sparse documentation of its intricate helper constructions.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "bf6385632bba5b8d2239f8d6f17e7d5f33f6c7421c2f19b94748bced0de8667b",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

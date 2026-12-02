@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "adequate",
-    "reason": "The proof appropriately delegates to a helper lemma. Without seeing the helper's implementation, we cannot verify if it duplicates existing Mathlib results, but the structure is sound."
+    "reason": "The proof uses library lemmas such as `zorn_superset`, `dense_iInter_of_isOpen`, and `exists_mono_homothetic_copy` where appropriate, but it also builds several custom lemmas that could possibly be replaced by existing results not visible in the challenge context."
   },
   "naming": {
-    "verdict": "strong",
-    "reason": "The theorem name clearly describes the mathematical result (Furstenberg's topological recurrence theorem) using standard terminology."
+    "verdict": "adequate",
+    "reason": "Helper names are generally descriptive (e.g., `exists_minimal_closed_invariant`, `denseRange_restrict_iterate`), and the entry theorem respects the required name, though a few names could be more precise."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The theorem lacks a docstring explaining what it proves and its significance, and there's no visible module docstring for the file."
+    "reason": "Only one theorem includes a brief doc‑string; the rest of the code lacks comments that explain the overall strategy and the purpose of the many auxiliary lemmas."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is concise and robust, using `simpa` to simplify the goal and applying a helper lemma without brittle chains of rewrites."
+    "verdict": "adequate",
+    "reason": "The proof is broken into many small lemmas and uses appropriate tactics, but several steps are long and low‑level, and some intermediate constructions could be further abstracted to enhance maintainability."
   },
   "overall": {
     "verdict": "adequate",
-    "reason": "The mathematical content is well-named and the proof is clean, but it requires documentation to explain the result."
+    "reason": "The submission successfully establishes the required topological recurrence theorem with a reasonable decomposition of lemmas, but the lack of documentation and some verbose reasoning prevent it from being strong overall."
   },
-  "summary": "Clean, concise proof that needs documentation."
+  "summary": "The proof is complete and well‑structured with many lemmas, but insufficient documentation and some overly detailed low‑level arguments keep it from being as clear and robust as possible.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6adcd484d802ca9fb3bd872444b3b7e24d3e7a49f77ec58322efd84f94a3d7f4",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

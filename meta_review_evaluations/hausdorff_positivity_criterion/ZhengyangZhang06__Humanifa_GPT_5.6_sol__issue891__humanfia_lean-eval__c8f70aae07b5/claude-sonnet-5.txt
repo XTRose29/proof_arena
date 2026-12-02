@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The proof directly combines two pre-existing lemmas (`test_diff_nonneg_of_positive`, `test_positive_of_diff`) via `constructor`/`exact`, so it reuses existing material rather than re-deriving it, though it is essentially a thin iff-wrapper around those two lemmas."
+    "verdict": "strong",
+    "reason": "The submission makes substantial use of Mathlib machinery (bernsteinPolynomial, Nat.stirlingSecond, descPochhammer, FiniteMeasure/Prokhorov-style compactness lemmas, MvPolynomial API) and builds a coherent chain of local abstractions (testMoment, testBasis, testWeight, testApprox, testClampedMonomial) that are reused across many lemmas rather than re-proved ad hoc."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "`hausdorff_positivity` plausibly names the conclusion (an iff characterizing positive moment configurations via nonnegative differences), and the statement is a genuine two-way iff matching the name's implicit claim of equivalence."
+    "verdict": "needs_work",
+    "reason": "Nearly every author-defined helper in Submission/Check.lean is prefixed with the uninformative word 'test' (testMoment, testBasis, testWeight, testGrid, testClamp, etc.), which obscures the actual mathematical role (moments, Bernstein basis, approximating measure) of each object."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring for this file and no docstring on the theorem itself, despite it being the file's sole substantive declaration."
+    "reason": "There are no doc comments or explanatory remarks anywhere in either file despite the proof assembling a nontrivial Bernstein-polynomial/Hausdorff-moment argument with many moving parts (Stirling numbers, clamped monomials, cluster points)."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is short, uses `constructor` plus direct `exact` of named lemmas with no brittle rewrite chains, `change`/`show`, or hidden defeq tricks."
+    "verdict": "strong",
+    "reason": "The argument is carefully decomposed into many small, well-scoped lemmas (descending-factorial identities, grid/weight construction, tightness via compactness, limit arguments via tendsto) that build logically toward both directions of the iff, and the entry theorem is a clean two-line forwarding wrapper built on this decomposition."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The mathematical content and proof structure are clean and reuse existing lemmas appropriately, but the complete absence of any documentation is a clear rubric violation."
+    "verdict": "adequate",
+    "reason": "The mathematical decomposition and Mathlib reuse are strong, but the pervasive uninformative 'test' naming and total absence of documentation across a long, intricate helper file weigh the overall submission down to adequate."
   },
-  "summary": "A concise, well-reused iff proof let down by having no module or theorem documentation at all."
+  "summary": "A mathematically elaborate and well-decomposed proof with good library reuse, but undermined by uniformly uninformative 'test'-prefixed names and a complete lack of explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "fb80a20fc800ee439044fa96768c6334bfbb00d8d773535fe246efb789bb4119",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

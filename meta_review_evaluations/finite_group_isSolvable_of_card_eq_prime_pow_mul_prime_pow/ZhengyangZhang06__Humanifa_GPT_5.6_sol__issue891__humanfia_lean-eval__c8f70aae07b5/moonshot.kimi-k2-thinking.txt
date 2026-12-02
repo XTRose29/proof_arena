@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a thin wrapper that applies a more general divisibility lemma after rewriting equality to divisibility; this special case should be derived from the general lemma directly or the general lemma should be used directly, avoiding duplication."
+    "verdict": "strong",
+    "reason": "Makes extensive use of Mathlib components and creates sophisticated local abstractions like `character_lift` and `blockMatrixRepresentation` to build a complete proof framework."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name 'finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow' violates Mathlib conventions: it includes redundant 'finite_group_' prefix and should begin with the conclusion 'isSolvable_of_card_eq...'."
+    "verdict": "strong",
+    "reason": "Helper names are descriptive and consistent (e.g., `block_classSum_scalar`, `averagingIdempotent_commute_all`); benchmark-required entry point name is used as prescribed."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "Missing module docstring for the file and theorem docstring explaining the result; documentation is required for public declarations."
+    "reason": "No docstrings or comments explain the complex constructions or overall proof strategy across over 1000 lines of sophisticated mathematics."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "Proof is concise and uses appropriate automation, but the rewrite from equality to divisibility is indirect; a more direct approach using equality to establish divisibility would be clearer."
+    "verdict": "strong",
+    "reason": "Excellent decomposition into logical lemmas with clear responsibilities; robust use of algebra equivalences, representations, and induction with proper case analysis."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The contribution has naming and documentation issues and appears to duplicate existing material by creating a special case wrapper around a more general lemma."
+    "verdict": "adequate",
+    "reason": "Technically excellent implementation with strong reuse and decomposition, but the lack of documentation for such a complex proof is a significant gap."
   },
-  "summary": "Non-standard naming, missing documentation, and unnecessary duplication of a more general existing lemma."
+  "summary": "A complete, well-structured proof of Burnside's theorem with excellent decomposition and library reuse, but lacking explanatory comments.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "a3397ee0fef0f74d55a6189a31f49c470994d4a9e09230520f1f481459ca0edf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

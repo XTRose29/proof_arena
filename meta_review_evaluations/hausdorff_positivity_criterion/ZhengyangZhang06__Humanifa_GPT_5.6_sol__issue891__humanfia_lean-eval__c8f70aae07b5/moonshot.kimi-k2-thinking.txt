@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "adequate",
-    "reason": "The proof directly reuses two existing lemmas via `exact`, which is appropriate for a bi-implication. However, the `test_` prefix on the lemmas suggests they may be temporary rather than robust library facts."
+    "reason": "Uses library lemmas extensively for measure theory and algebra, but introduces substantial custom machinery (testMoment, testApprox, etc.) that might be simplified with more library reuse."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "Missing the `_iff` suffix standard for bidirectional theorems. The name `hausdorff_positivity` overstates by using 'positivity' when the conclusion is about non-negativity (0 ≤)."
+    "verdict": "adequate",
+    "reason": "Names are descriptive and consistent internally, though the pervasive 'test' prefix is redundant. Required entry theorem names are respected."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "No module docstring and no docstring for the public theorem. Documentation must describe the result, not just the proof structure."
+    "reason": "Virtually no comments or docstrings. Complex proofs lack explanatory text, making the mathematical narrative difficult to follow."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is minimal and robust, using `constructor` and `exact` without brittle chains or undocumented definitional equality. However, quality depends on the unseen lemmas being well-formed."
+    "verdict": "needs_work",
+    "reason": "Proofs are extremely long and monolithic (e.g., test_desc, test_poly_expand) with minimal decomposition. Heavy calc blocks and dense automation hinder readability and maintainability."
   },
   "overall": {
     "verdict": "needs_work",
-    "reason": "Naming does not follow Mathlib conventions for iff theorems and overstates the result. Critical documentation is completely absent despite a public theorem."
+    "reason": "The submission correctly proves the required theorem but suffers from poor documentation and proof decomposition. The dense, monolithic proofs would be difficult to maintain or extend."
   },
-  "summary": "Concise proof but hampered by nonstandard naming and missing documentation."
+  "summary": "Mathematically complete but lacks clarity, documentation, and maintainable proof structure.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "fb80a20fc800ee439044fa96768c6334bfbb00d8d773535fe246efb789bb4119",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

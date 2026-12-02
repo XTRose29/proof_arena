@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem is proved by directly applying an existing helper (`Helpers.DoubleQuaternionManifoldCertificate.exists_nonlinear`) to an existing certificate (`ConnectedSumCertificate.certificate`), which is exactly the kind of composition of existing developments the rubric asks for, with no visible re-derivation of plumbing."
+    "reason": "The submission makes heavy use of Mathlib (stereographic projection, SimplyConnectedSpace, TopCat.GlueData, IsCoveringMap, IsOpenQuotientMap, QuaternionGroup, QuaternionAlgebra lemmas) rather than re-deriving library facts, and factors recurring reasoning into local abstractions (e.g. sphereComplementHomeomorph/SphereComplement.paths_homotopic_of_avoid appear duplicated once but are otherwise cleanly reused across QuaternionHomotopy and ConnectedSum via shared helper theorems like fundamentalGroupMulEquivOfPath_fromPath, retraction/collar machinery)."
   },
   "naming": {
     "verdict": "adequate",
-    "reason": "The name `nonlinear_three_manifold_group` roughly matches the conclusion (existence of a 3-manifold whose fundamental group has no injective representation into GL(4,ℝ)), and there is no overclaiming of uniqueness or a missing converse in the statement."
+    "reason": "Most helper names (e.g. collarFlip, patchInclusion, retractionHom, supportedPath, coordinateLinear, puncturedQ8Hom) are descriptive and consistent with their roles, though a few names like 'z', 'w', 'b' in QuaternionObstruction and overloaded terms like 'seamLoop'/'spaceSeamLoop' require cross-referencing to disambiguate."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "There is no module docstring for this file and no docstring on the theorem itself explaining the statement or its significance, despite it being the substantive result of the file."
+    "verdict": "adequate",
+    "reason": "Each file carries a clear module-level docstring explaining its geometric/algebraic purpose, and several key theorems have short doc comments, but many intermediate lemmas (especially in ConnectedSum.lean and ConnectedSumCertificate.lean) lack explanatory comments despite their technical density."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a single `exact` applying an existing lemma to an existing certificate, with no brittle rewrite chains, `change`/`show` tricks, or undocumented defeq reliance."
+    "reason": "The proof is decomposed into well-scoped files (manifold construction, group obstruction, path/homotopy lemmas, retraction, certificate) with explicit algebraic (quaternion linear independence) and topological (quotient/covering space, gluing data) arguments carried through in detail rather than being hidden or asserted; the final entry theorem is a thin, justified wrapper over this substantial supporting development."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof itself is clean and reuses existing infrastructure well, but the complete absence of documentation on a public, substantive theorem is a clear rubric violation."
+    "verdict": "strong",
+    "reason": "The submission combines appropriate Mathlib reuse, generally clear naming, adequate per-file documentation, and a deeply decomposed, non-trivial proof architecture connecting algebraic (quaternion representation) and topological (connected sum, covering space) reasoning to the required entry theorem."
   },
-  "summary": "A well-factored one-line proof reusing existing certificates, but it lacks any docstring explaining the theorem or the file's purpose."
+  "summary": "A substantial, well-organized multi-file development that builds the required closed 3-manifold and group-theoretic obstruction from first principles using appropriate library support, with the one-line entry theorem fully justified by extensive supporting proofs.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "b22f22f8a15402056024e4c427f596524514d682c5678ff4fab46da9e1af858a",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

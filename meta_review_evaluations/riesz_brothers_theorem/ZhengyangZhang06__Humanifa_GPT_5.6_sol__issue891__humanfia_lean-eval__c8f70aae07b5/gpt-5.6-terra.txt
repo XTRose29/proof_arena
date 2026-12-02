@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The sole declaration is a thin wrapper: `Submission.riesz_brothers_theorem` has exactly the same parameters, hypothesis, and conclusion as `Helpers.riesz_brothers_theorem`, and its proof is only a direct application of that existing theorem."
+    "verdict": "strong",
+    "reason": "The submission consistently builds on Mathlib interfaces such as `Lp`, `Submodule.topologicalClosure_minimal`, orthogonal projections, and continuous linear maps rather than reproving their infrastructure. It also introduces reusable local abstractions including `fourierShift`, `futureSubspace`, `tailSubspace`, and `wanderingSubspace`."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name describes the stated result and is consistent with the reused `Helpers.riesz_brothers_theorem`; no notation is introduced."
+    "verdict": "strong",
+    "reason": "Author-defined names are descriptive and systematically paired, for example `fourierShift_coeFn`, `fourierShift_add`, and `fourierShiftLIE_apply`, as well as the clearly separated `futureSubspace`, `tailSubspace`, and `wanderingSubspace`. Local hypotheses such as `hpos`, `hspan`, and `hP_closed` are conventional and reflect their roles."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "This substantive file has no module docstring, and the new public theorem has no docstring explaining the result or why this namespace-level alias is needed."
+    "reason": "The helpers contain no explanatory comments or docstrings despite a long, multi-stage construction involving Fourier shifts, invariant subspaces, and spectral measures. Names provide some guidance, but there is no prose explaining the high-level proof decomposition or the purpose of the main intermediate constructions."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is concise and explicit, consisting solely of the direct reuse of `Helpers.riesz_brothers_theorem`; there are no brittle rewrites or undocumented definitional-equality manipulations."
+    "verdict": "strong",
+    "reason": "The proof is decomposed into focused lemmas, with intermediate structures and closure arguments isolated before the final theorem assembles them. Many nontrivial equalities are made explicit through `calc` blocks and local facts, and the benchmark entry theorem is appropriately a thin forwarding wrapper over the substantive helper proof."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof is clean, the file adds only an undocumented namespace wrapper around an already available theorem, with no visible specialization or additional API value."
+    "verdict": "strong",
+    "reason": "Visible code presents a substantial, well-structured proof with effective library use and clear helper organization. The principal visible weakness is the absence of documentation for the extensive proof architecture."
   },
-  "summary": "Remove or justify the duplicate wrapper, and add appropriate module and declaration documentation if it remains."
+  "summary": "A strong, modular Lean submission with good abstractions and proof structure, but little explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "44777d0593da099ad854e944d1610e8778cd59103a756f451a2b950da2a878d6",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

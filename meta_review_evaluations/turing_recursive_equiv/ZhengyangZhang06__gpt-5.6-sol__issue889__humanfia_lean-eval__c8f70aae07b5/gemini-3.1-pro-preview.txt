@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "Effectively reuses existing helper lemmas for both directions of the equivalence without duplicating logic."
+    "reason": "The submission makes excellent use of Mathlib's computability library, explicitly leveraging `Turing.PartrecToTM2` and `Turing.ToPartrec` to significantly reduce the burden of the forward compilation step, and directly applying `Primrec` combinators for the reverse direction."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name `turing_recursive_equiv` does not match the statement's components. Following Mathlib conventions, it should describe the conclusion, such as `computable_iff_tm2Computable`."
+    "verdict": "strong",
+    "reason": "Names are highly descriptive, consistent with Mathlib conventions, and clearly distinguish between raw machine components and wrapper constructions (e.g., `RawΓ`, `wrapperMachine`, `packedStep_primrec`)."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The public main theorem lacks a docstring. A brief explanation of the equivalence being established must be added."
+    "verdict": "adequate",
+    "reason": "Key data types like `Symbol` and `finitePrimcodable` have helpful explanatory docstrings, though the complex sequence of state transition lemmas lacks accompanying high-level comments explaining the execution phases."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is concise, readable, and properly delegates to the helper modules."
+    "reason": "The proof is exceptionally well-structured and modular. The author brilliantly decomposes the state machine simulation into isolated phases (e.g., `scan_reaches`, `restore_reaches`, `outputScan_reaches`) and rigorously verifies partial recursiveness using core primitive recursive building blocks."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code structure and proofs are good, but the main theorem needs to be renamed for consistency and documented."
+    "verdict": "strong",
+    "reason": "This is a remarkably thorough, well-engineered submission that bridges the required Turing machine interfaces with Mathlib's existing definitions through robust I/O wrapper constructions and deep simulation lemmas."
   },
-  "summary": "Rename the theorem to match Mathlib conventions and add a missing docstring."
+  "summary": "A highly impressive, robustly structured proof that excellently adapts existing Mathlib Turing components to establish an equivalence with partial recursive functions.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "bf6385632bba5b8d2239f8d6f17e7d5f33f6c7421c2f19b94748bced0de8667b",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

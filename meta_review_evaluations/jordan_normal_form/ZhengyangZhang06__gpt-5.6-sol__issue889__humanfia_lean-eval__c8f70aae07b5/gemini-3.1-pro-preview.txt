@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The code effectively delegates the main result to an existing helper lemma rather than duplicating logic."
+    "verdict": "strong",
+    "reason": "The submission makes excellent use of Mathlib's linear algebra libraries, effectively leveraging existing results on generalized eigenspaces, direct sums, and basis reindexing (e.g., `Basis.reindex` and `Equiv`)."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The theorem name `jordan_normal_form` accurately describes the conclusion and follows standard conventions."
+    "verdict": "strong",
+    "reason": "Helper definitions and lemmas are given clear, descriptive names that follow Lean's naming conventions, such as `NilpotentChainBasis` and `extendChainIndexEquiv`."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file is missing a module docstring, and the main public theorem `jordan_normal_form` is completely undocumented."
+    "verdict": "strong",
+    "reason": "The code provides clear docstrings for key definitions and theorems, guiding the reader through the mathematical decomposition from nilpotent operators to generalized eigenspaces."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is a concise and robust one-liner that correctly delegates to a factored helper."
+    "verdict": "strong",
+    "reason": "The proof is exceptionally well-structured, modularly decomposing the problem into proving the existence of a chain basis for nilpotent endomorphisms and then assembling them. The careful use of equivalences to manage basis indices makes the proof robust and maintainable."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code is structurally sound and clean, but fails to meet documentation requirements for files and public theorems."
+    "verdict": "strong",
+    "reason": "This is a high-quality submission that demonstrates strong proficiency with Lean's algebraic hierarchy, basis constructions, and clean proof decomposition."
   },
-  "summary": "Clean delegation to a helper lemma, but missing all required documentation."
+  "summary": "An excellent submission that cleanly separates the nilpotent case and correctly leverages Mathlib's basis and equivalence libraries for a robust construction.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d91c035f3c2719322718fd2f9e539fa6bcba9b6488895615ca4c570d74940af",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

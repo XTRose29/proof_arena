@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a one-line wrapper that calls Helpers.riesz_brothers_theorem with the exact same signature and arguments, adding no new content; this looks like an unnecessary thin wrapper around an existing declaration rather than genuine new material."
+    "verdict": "strong",
+    "reason": "The proof leans heavily on Mathlib lemmas (VectorMeasure, Lp, InnerProductSpace, ENNReal machinery) and builds a coherent chain of reusable local abstractions (fourierShift, futureSubspace, tailSubspace, wanderingVector, spectralMeasure) rather than re-deriving library facts."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name mirrors the underlying Helpers.riesz_brothers_theorem exactly and the '_theorem' suffix is consistent with naming a classical named result, so there is no evident naming problem introduced by this file."
+    "verdict": "strong",
+    "reason": "Helper names such as fourierShift, backwardOrbit, futureSubspace, tailSubspace, wanderingVector, spectralMeasure, and representingVector are descriptive and consistently used throughout the file, mirroring the mathematical roles they play."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring explaining the file's purpose and no docstring on the public theorem describing the conclusion, both required by the rubric for substantive files and public declarations."
+    "reason": "Aside from the helper names themselves, there are no comments or docstrings explaining the overall strategy (e.g. Wold decomposition / spectral measure argument), making the long helper file hard to follow without external context."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The single-line proof directly applies the helper theorem with matching hypotheses, with no brittle rewriting chains, unjustified `change`/`show`, or hidden defeq tricks visible in the code."
+    "verdict": "strong",
+    "reason": "The proof is decomposed into many small, well-scoped lemmas building toward the main theorem (orthogonal decomposition, unitary part, spectral measure identification), each with explicit calc chains and targeted rewriting, showing careful and maintainable structure; the entry theorem is a thin, appropriate forwarding call."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The declaration appears to be a bare re-export of Helpers.riesz_brothers_theorem with no accompanying documentation, so it duplicates existing material without adding justified value."
+    "verdict": "strong",
+    "reason": "The submission shows substantial non-trivial reasoning decomposed into clearly named, reusable helper lemmas with good use of Mathlib, though it would benefit from more explanatory comments on the overall proof strategy."
   },
-  "summary": "This file is essentially a thin, undocumented pass-through to Helpers.riesz_brothers_theorem, which raises duplication and documentation concerns despite the proof itself being simple and clean."
+  "summary": "A well-structured, deeply decomposed Lean proof with strong reuse and naming, let down only by a lack of high-level documentation explaining the overall mathematical strategy.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "44777d0593da099ad854e944d1610e8778cd59103a756f451a2b950da2a878d6",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

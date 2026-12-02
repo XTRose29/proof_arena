@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem `jordan_curve` is a direct duplicate and unnecessary thin wrapper around `Transport.jordan_curve_euclidean`."
+    "verdict": "strong",
+    "reason": "The submission makes exceptional use of Mathlib's advanced features, including covering spaces (`isCoveringMapOn_exp`), measure theory for Sard's theorem, and extensive topology and metric space libraries."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The parameters `_hcont` and `_hinj` start with an underscore, which indicates in Lean that they are unused, yet they are explicitly passed in the proof."
+    "verdict": "strong",
+    "reason": "Helper theorems and definitions are consistently and descriptively named, adhering well to Lean's naming conventions (e.g., `windingAround_eq_zero_of_not_isBounded_component`)."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file lacks a module docstring explaining its purpose, and the main public theorem `jordan_curve` is missing a docstring describing the result."
+    "verdict": "strong",
+    "reason": "Key definitions and lemmas are accompanied by clear docstrings that explain their mathematical purpose, such as the intuition behind residual factors and winding numbers."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is trivially correct by directly applying the underlying theorem, though it uses misleadingly named variables."
+    "verdict": "strong",
+    "reason": "The proof is masterfully decomposed into a logical pipeline from complex winding numbers and smooth approximations to topological connected components, avoiding monolithic proofs."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The file introduces an undocumented and redundant thin wrapper while misusing Lean's underscore naming convention for variables."
+    "verdict": "strong",
+    "reason": "This is an outstanding, highly modular formalization of a deep theorem, effectively weaving together analysis, topology, and measure theory."
   },
-  "summary": "Remove the redundant wrapper, or properly document it and rename the variables to remove the leading underscores."
+  "summary": "An exceptional and deeply modular proof of the Jordan Curve Theorem using complex analysis and Sard's theorem.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "39d4e6a81aec5f7c12bdce39877694c30ae57390effec16b781cbef04abcde42",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

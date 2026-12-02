@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The proof effectively reuses the existing helpers for both directions instead of duplicating logic."
+    "reason": "The submission makes exceptional use of Mathlib's advanced machinery, particularly in topology, measure theory, filters, and finite sets."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name reflects the mathematical namesake of the theorem and matches its significance."
+    "verdict": "strong",
+    "reason": "Definitions and lemmas are given clear, descriptive names that accurately reflect their mathematical content and purpose."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file is missing a module docstring, and the main public theorem lacks a docstring explaining its mathematical significance."
+    "reason": "Despite the clear naming, the submission is almost completely devoid of explanatory comments and docstrings. Given the complexity of the analytical and combinatorial arguments, high-level structural explanations would greatly improve readability."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is concise and cleanly delegates the two directions of the equivalence to appropriate helper lemmas."
+    "reason": "The proof is beautifully structured and cleanly decomposed into combinatorial identities, Bernstein polynomial bounds, and weak-* measure limits via ultrafilters."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The code is logically well-structured but requires documentation for its main theorem and the module itself."
+    "verdict": "strong",
+    "reason": "This is a mathematically sophisticated and highly structured submission that leverages Lean's analysis libraries exceptionally well, needing only better documentation to be exemplary."
   },
-  "summary": "Clean and well-structured proof, but requires the addition of a module docstring and a docstring for the main theorem."
+  "summary": "An expertly architected, complex proof that perfectly utilizes Mathlib's analysis libraries but lacks sufficient explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "3fe3876c9149966aa152172e5d6d53d9c770341f0cb5395589981fe32b7217ef",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The proof reuses existing `PowerSeries` substitution APIs and the existing Catalan-series and Catalan-number results rather than reproving them. No duplicate helper definitions or parallel local API are introduced in the shown source."
+    "reason": "The proof uses relevant PowerSeries APIs and existing results such as `catalanSeries_sq_mul_X_add_one`, `subst_substInv_left`, and `succ_mul_catalan_eq_centralBinom` rather than reproving their underlying facts. Local definitions `Cq` and `Q` also avoid repeating larger expressions."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name `substInv_X_sub_X_sq_eq_catalan` suggests an equality of series with a Catalan object, while the conclusion is specifically a coefficient formula for `substInv`. A conclusion-oriented name mentioning `coeff` would describe the theorem more precisely."
+    "verdict": "adequate",
+    "reason": "The author-chosen local names `Cq`, `Q`, and hypothesis names such as `hQeq` and `hPSubst` consistently reflect their roles. Some abbreviated names, especially `hCq'`, convey less meaning than a descriptive relation-oriented name would."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The public theorem has no docstring. The shown source also has no module docstring explaining the purpose of this Catalan/power-series result."
+    "reason": "Neither file contains comments or docstrings explaining the Catalan-series construction, the substitution-inverse argument, or the purpose of the intermediate identities. The empty helper module provides no additional explanatory context."
   },
   "proof_quality": {
-    "verdict": "needs_work",
-    "reason": "The proof uses `change (catalan n : ℚ) = ...` without a comment explaining the required definitional unfolding, which the rubric identifies as undocumented definitional-equality manipulation. The remaining intermediate facts are named and make the substitution argument reasonably readable."
+    "verdict": "strong",
+    "reason": "The proof is decomposed into named intermediate facts for the series identity, substitution preconditions, and inverse characterization, followed by a focused coefficient calculation. The `calc` chain establishing `hQeq` makes the composition and substitution steps explicit rather than relying on a large opaque automation call."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The theorem effectively reuses the available APIs, but its name and missing documentation should be improved, and the unexplained `change` should be replaced or justified."
+    "verdict": "adequate",
+    "reason": "The visible proof is well-structured and makes effective use of available lemmas, but the complete submission lacks documentation for its nontrivial construction and proof strategy."
   },
-  "summary": "Good API reuse, but improve the theorem name, add documentation, and avoid or explain the `change` step."
+  "summary": "A clear, library-driven proof with useful intermediate decomposition, weakened mainly by the absence of explanatory documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "eb96330b99c31a0ff7cf0ba9d0f7dbca80847fa2f858dc40c1ef724f8523ef28",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

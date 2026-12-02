@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The theorem is a thin public wrapper around `Helpers.lidskii_last_proof`, so it reuses the supplied helper rather than duplicating its proof. The visible source does not establish whether an existing Mathlib or TauCeti theorem already directly replaces this wrapper."
+    "verdict": "strong",
+    "reason": "The submission makes substantial, targeted use of existing Matrix, spectral, finite-sum, and linear-algebra lemmas, while factoring its own argument into reusable local results such as monotonicity, rank-one bounds, and decomposition-cost lemmas."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name `lidskii_last` is concise and does not overstate the displayed inequality, though the suffix `last` is contextual rather than descriptive from the conclusion alone."
+    "verdict": "strong",
+    "reason": "Author-defined names such as `eigenvalues₀_mono`, `sum_abs_eigenvalues₀_triangle`, `decomp_cost_eq_entrywise`, and `diagPart_add_offPart` clearly describe their roles. Local hypotheses follow consistent Lean conventions (`hA`, `hB`, `hD`, `hpos`)."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file has no module docstring, and the public theorem `Submission.lidskii_last` has no docstring describing the eigenvalue inequality it exposes."
+    "verdict": "adequate",
+    "reason": "The helper file has a module-level comment identifying its spectral and rank-one decomposition purpose, and the descriptive lemma names provide useful guidance. There are no explanatory comments for the more intricate decomposition and index-intersection proofs."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a single explicit application of `Helpers.lidskii_last_proof` with the two Hermitian hypotheses, avoiding brittle rewriting or undocumented definitional-equality steps."
+    "reason": "The proof is decomposed into focused lemmas and culminates in a short final assembly proof. Complex steps are made explicit through intermediate definitions and named facts, although some case-heavy proofs rely on broad `simp_all` and `all_goals module` tactics."
   },
   "overall": {
-    "verdict": "adequate",
-    "reason": "The implementation is minimal and readable, but the public theorem and substantive file lack documentation."
+    "verdict": "strong",
+    "reason": "The visible code presents a well-structured helper-based solution with clear abstractions, appropriate library use, and a thin benchmark-facing forwarding theorem."
   },
-  "summary": "A concise helper-backed theorem with clean proof structure; add module and declaration documentation."
+  "summary": "A strong, modular submission whose substantial reasoning is clearly organized in local spectral and rank-one decomposition helpers.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "9488354ed2df5630ee77dd152dc23428de0cb84acdcc7f0ab7a9c9c1d18eb5c5",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

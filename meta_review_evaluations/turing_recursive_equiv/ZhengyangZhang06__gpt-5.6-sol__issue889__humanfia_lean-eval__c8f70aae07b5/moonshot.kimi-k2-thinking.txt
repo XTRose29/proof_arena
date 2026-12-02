@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "adequate",
-    "reason": "The proof appropriately uses existing helper lemmas via `exact` without re-deriving their content, but I cannot verify from the visible code whether the overall equivalence duplicates existing Mathlib results."
+    "reason": "Makes reasonable use of Mathlib's Primrec and Computability APIs, but several helper lemmas (e.g., topCode_primrec and popCode_primrec) share nearly identical proof structure, indicating missed opportunities for generalization."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "`turing_recursive_equiv` is misleading: the statement involves `Computable` and `TM2Computable`, not 'recursive' functions. A standard name like `computable_iff_tm2computable` would describe the conclusion accurately."
+    "verdict": "adequate",
+    "reason": "Identifiers such as packedStep, runLabel, and wrapperMachine clearly convey their role, though some abbreviations (e.g., RawK, RawΓ) and minor duplication in lemma names (decodeStack_pop_same vs. decodeStack_pop_other) could be harmonized."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "Missing module docstring for the file and missing theorem docstring. The equivalence between two computability notions requires explanation of what each side represents and why the result matters."
+    "reason": "Most definitions and theorems lack docstrings or explanatory comments; the only visible explanations are brief inline comments for finitePrimcodable and Symbol, leaving the majority of the large development undocumented."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is concise (4 lines), uses robust tactics (`constructor`, `exact`, `rintro`), avoids brittle rewrite chains, and doesn't rely on undocumented definitional equality."
+    "verdict": "adequate",
+    "reason": "Proofs are methodical and exploit induction and recursion combinators, but many are verbose and repetitive (e.g., decodeStack_pop and decodeStack_push families), and could be refactored into reusable lemmas for maintainability."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Solid proof structure but blocked by poor naming and completely missing documentation. The naming violates the 'describe the conclusion' convention and overstates by mentioning 'recursive'."
+    "verdict": "adequate",
+    "reason": "The submission successfully establishes the equivalence using a well‑structured two‑direction argument, but it is hampered by scant documentation and several instances of duplicated proof effort that could be consolidated."
   },
-  "summary": "Concise proof with good structure undermined by misleading naming and missing documentation."
+  "summary": "A solid technical solution with clear modular structure, yet needs more documentation and reduction of duplicated proof patterns.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "bf6385632bba5b8d2239f8d6f17e7d5f33f6c7421c2f19b94748bced0de8667b",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

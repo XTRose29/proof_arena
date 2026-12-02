@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "`Submission.jordan_curve` is a public thin wrapper whose conclusion and hypotheses are discharged directly by `Transport.jordan_curve_euclidean r _hcont _hinj`; the existing theorem is the direct replacement."
+    "verdict": "strong",
+    "reason": "The submission builds a layered local API across Winding, Separation, Components, Existence, Factorization, Bounded, and Transport, and repeatedly uses Mathlib interfaces such as covering-map lifts, connected components, compactness, and continuity lemmas. The entry theorem is appropriately a thin delegation to the transport result."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name `jordan_curve` broadly describes the stated connected-components conclusion and no notation is introduced. However, the wrapper adds no distinct API beyond the more specific existing theorem."
+    "verdict": "strong",
+    "reason": "Author-chosen names are consistently descriptive and scoped by namespaces, such as `residual_eventuallyEq_localResidual`, `windingAround_eq_zero_of_not_isBounded_component`, and `exists_regularApproximation`. Local names also track their roles clearly (`hzeros`, `hderiv`, `hQ0`, `hrange`)."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The file has no module docstring, and the new public theorem `jordan_curve` has no docstring."
+    "verdict": "adequate",
+    "reason": "Key custom definitions and central lemmas have concise doc comments explaining their purpose, including winding, residual factorization, regular approximation, and separation results. Many supporting helper theorems have no prose documentation, but their descriptive names and structured placement provide useful context."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a direct, readable application of `Transport.jordan_curve_euclidean` and contains no brittle rewriting or undocumented definitional-equality manipulation."
+    "reason": "The proof is decomposed into focused modules and intermediate lemmas rather than concentrating the argument in the entry theorem. Proofs visibly establish reusable local invariants before applying them—for example continuity and nonvanishing facts for residuals, logarithms, and winding maps—and use explicit `calc` chains for major transports."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Although the proof is clean, the declaration merely re-exports an existing theorem under a less specific name and lacks required documentation."
+    "verdict": "strong",
+    "reason": "The visible code presents a substantial, well-factored proof pipeline with clear module boundaries, reusable abstractions, and a concise final interface. Documentation is lighter for some auxiliary material, but the organization and proof structure remain strong."
   },
-  "summary": "Remove the redundant wrapper or justify a distinct API, and add module and theorem documentation."
+  "summary": "A strongly structured multi-module submission with effective abstraction, descriptive naming, and a clean forwarding entry theorem.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "39d4e6a81aec5f7c12bdce39877694c30ae57390effec16b781cbef04abcde42",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

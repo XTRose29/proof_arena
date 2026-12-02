@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "This is a thin wrapper that immediately delegates to Helpers.jordanChainBasis. As a standard result about Jordan normal form existence, it very likely duplicates Mathlib content. Search Mathlib for existing Jordan normal form theorems to verify."
+    "verdict": "strong",
+    "reason": "Effectively builds on library lemmas for linear independence, quotients, and direct sums. Defines appropriate local abstractions like NilpotentChainBasis and various sigma-type equivalences without duplicating reasoning."
   },
   "naming": {
-    "verdict": "strong",
-    "reason": "The name jordan_normal_form clearly describes the conclusion using standard mathematical terminology, matching the statement's claim about existence of a Jordan chain basis."
+    "verdict": "adequate",
+    "reason": "Main structures and theorems have clear, descriptive names. Private helpers like sigmaFinOneEquiv are technically accurate but lean toward implementation detail. Serves its purpose well overall."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The theorem jordan_normal_form is a public main theorem but lacks a docstring describing the result, which is required by Mathlib conventions."
+    "verdict": "adequate",
+    "reason": "Key structures and main theorems include helpful docstrings. Private lemmas lack individual documentation but are well-scoped within the proof structure, providing sufficient context."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a single, robust tactic application (Helpers.jordanChainBasis f) that factors all substantial reasoning into a reusable helper lemma, avoiding brittle chains."
+    "reason": "Excellent decomposition with separate lemmas for key properties (topCoord_apply_eq_zero, top_quotient_linearIndependent). Induction on nilpotency index is clean, and assembly of generalized eigenspaces is methodical with appropriate tactic usage."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The theorem is well-named and cleanly factored but lacks required documentation and likely duplicates existing Mathlib results for this standard linear algebra theorem."
+    "verdict": "strong",
+    "reason": "Follows the rubric perfectly: thin entry wrapper delegates to substantial helper file with strong abstractions and clear decomposition. Comprehensive construction that properly leverages Lean's linear algebra library."
   },
-  "summary": "An undocumented thin wrapper that may duplicate Mathlib's Jordan normal form theorem despite clean factoring."
+  "summary": "A comprehensive, well-decomposed Jordan normal form construction.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "2d91c035f3c2719322718fd2f9e539fa6bcba9b6488895615ca4c570d74940af",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

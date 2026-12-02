@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem simply invokes Helpers.hasShannonCapacityPentagon, reusing an existing proof rather than re-deriving it, which is the intended pattern rather than duplication."
+    "reason": "The proof makes heavy use of Mathlib lemmas (e.g. orthonormal_iff_ite, Finset.sum_prod_piFinset, Real.rpow_natCast_mul, Real.pow_rpow_inv_natCast, tendsto_mod_div_atTop_nhds_zero_nat) and builds local abstractions (lovaszVec, tensorVec, pentagonPair, pairedWord) rather than re-deriving library facts from scratch."
   },
   "naming": {
     "verdict": "adequate",
-    "reason": "shannon_capacity_pentagon describes the conclusion (HasShannonCapacity for the pentagon graph) consistently with the namespace it lives in, with no overstated claims."
+    "reason": "Helper names like τ, ρ, δ, lovaszVec, tensorVec, pentagonPair, pairedWord, independenceNumber_lower/upper are generally descriptive and consistent, though single-Greek-letter names (τ, ρ, δ) require context from comments that are absent."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring and no docstring on the main theorem shannon_capacity_pentagon, despite it being the file's sole substantive public declaration."
+    "reason": "There are no comments or docstrings anywhere in Helpers.lean explaining the Lovász umbrella construction, the meaning of τ/ρ/δ, or the overall proof strategy, making the mathematical intent hard to follow from the code alone."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a single, transparent `exact` call to an existing lemma with no brittle rewrite chains, `change`/`show` tricks, or hidden defeq reliance."
+    "reason": "The proof is decomposed into many well-scoped private lemmas (inner product computations, tensor power lemmas, independent set bounds, pairing construction, limit arguments) that build up the final theorem via a clear squeeze-theorem structure, showing good robustness and maintainability despite its length."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof and reuse are clean, but the complete absence of documentation on the main theorem is a clear rubric violation."
+    "verdict": "strong",
+    "reason": "The submission shows substantial genuine reasoning with good decomposition and appropriate library reuse, with the main weakness being a total lack of explanatory comments despite the mathematically intricate construction."
   },
-  "summary": "A minimal, well-reused wrapper theorem let down by missing documentation."
+  "summary": "A well-structured, heavily decomposed proof with strong library use and sensible helper lemmas, but it lacks any documentation explaining the nontrivial Lovász umbrella and pairing constructions.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "290b88ad756f74cc6f876b2146dd62447c7e5f972dc5c1456db174ab4b7721cf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

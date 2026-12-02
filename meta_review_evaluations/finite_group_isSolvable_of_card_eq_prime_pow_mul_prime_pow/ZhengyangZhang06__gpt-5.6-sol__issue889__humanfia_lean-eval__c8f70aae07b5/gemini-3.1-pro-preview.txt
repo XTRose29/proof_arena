@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The proof effectively reuses the existing `dvd` variant of the theorem to prove the exact equality case."
+    "verdict": "strong",
+    "reason": "Demonstrates excellent utilization of Mathlib's representation theory, group theory, and algebraic number theory components, such as applying `NumberField.Embeddings.pow_eq_one_of_norm_le_one`."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The `finite_group_` prefix is nonstandard, as Mathlib typically omits typeclass assumptions from names. A more standard name would be `isSolvable_of_card_eq_prime_pow_mul_prime_pow`."
+    "verdict": "strong",
+    "reason": "Helper theorems and definitions have clear, descriptive names that accurately reflect their mathematical roles, such as `block_classSum_isIntegral` and `exists_nonidentity_classSize_prime_pow`."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file lacks a module docstring, and the main public theorem is completely undocumented."
+    "reason": "The submission lacks docstrings or comments explaining the complex mathematical machinery and the overall strategy of Burnside's character theory proof."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The proof is straightforward, robust, and correctly applies the more general lemma."
+    "verdict": "strong",
+    "reason": "The formalization is mathematically deep and robustly structured, successfully decomposing the complex proof into representation blocks, trace relations, and Sylow subgroup arguments."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof logic is sound, but the contribution requires standardizing the theorem name and adding missing documentation."
+    "verdict": "strong",
+    "reason": "This is a remarkably complete and non-trivial formalization of a deep mathematical theorem, demonstrating excellent decomposition and library usage despite the lack of informal explanations."
   },
-  "summary": "Short and correct proof, but needs documentation and a standard Mathlib name."
+  "summary": "An impressive and well-decomposed formalization of Burnside's theorem using advanced Mathlib features, though missing explanatory docstrings.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "a3397ee0fef0f74d55a6189a31f49c470994d4a9e09230520f1f481459ca0edf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

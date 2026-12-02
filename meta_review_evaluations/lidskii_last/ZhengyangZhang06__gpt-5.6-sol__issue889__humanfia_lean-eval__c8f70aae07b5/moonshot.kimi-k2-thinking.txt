@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "Theorem is a direct one-line wrapper around Helpers.lidskii_last_proof with identical arguments; this duplicates the helper lemma without adding new functionality."
+    "verdict": "strong",
+    "reason": "Appropriate use of Mathlib's linear algebra and finset machinery with no apparent duplication. Local abstractions like rankOne decomposition and DecompIndex are well-designed for this proof."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "Name 'lidskii_last' fails to describe the conclusion; it uses nonstandard suffix '_last' instead of stating the inequality relationship as required by Mathlib conventions."
+    "verdict": "strong",
+    "reason": "Clear, descriptive names following consistent patterns (eigenvalues₀_mono, sum_abs_eigenvalues₀_triangle) that reflect mathematical intent without being overly verbose."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "No module docstring or theorem docstring present; the theorem's purpose and its connection to Lidskii's inequality are undocumented."
+    "verdict": "adequate",
+    "reason": "Module header explains purpose, and lemma names are self-documenting. Individual lemmas lack docstrings but this is acceptable for a benchmark where theorem statements serve as specification."
   },
   "proof_quality": {
-    "verdict": "adequate",
-    "reason": "The single 'exact' tactic is concise and robust, but it completely obscures the actual proof which resides in a separate helper file."
+    "verdict": "strong",
+    "reason": "Well-structured decomposition strategy with clear intermediate lemmas. Effective use of calc blocks and systematic handling of diagonal/off-diagonal cases via DecompIndex sum type."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Unnecessary wrapper theorem with non-descriptive naming and absent documentation; appears to duplicate a helper lemma while hiding the actual proof."
+    "verdict": "strong",
+    "reason": "Demonstrates strong mathematical reasoning with clean abstractions and appropriate library integration. The thin forwarding wrapper is acceptable for benchmark entry points."
   },
-  "summary": "Thin wrapper lacking documentation and proper naming; likely duplicates existing material."
+  "summary": "Solid submission with strong structure and appropriate abstractions, though documentation could be more detailed.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "9488354ed2df5630ee77dd152dc23428de0cb84acdcc7f0ab7a9c9c1d18eb5c5",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

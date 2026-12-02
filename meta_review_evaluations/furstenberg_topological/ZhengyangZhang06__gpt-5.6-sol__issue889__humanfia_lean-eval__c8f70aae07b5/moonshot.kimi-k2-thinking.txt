@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The proof cleanly delegates to a helper lemma via `simpa only`, but we cannot verify from the visible code whether `Helpers.exists_multiply_recurrent_of_continuous` duplicates existing Mathlib lemmas on recurrent points in dynamical systems."
+    "verdict": "strong",
+    "reason": "The proof effectively leverages a broad range of library lemmas (Zorn's lemma, compactness, Baire category, combinatorial pigeonhole) and introduces local abstractions like `approxReturn` to avoid repetitive reasoning."
   },
   "naming": {
-    "verdict": "strong",
-    "reason": "Theorem name `furstenberg_topological_recurrence` follows Mathlib conventions by describing the conclusion and using standard terminology; `IsMultiplyRecurrent` appropriately names the predicate."
+    "verdict": "adequate",
+    "reason": "Most names are descriptive and follow a consistent snake_case pattern; a few abbreviations (e.g., `approxReturn`) could be more explicit, but overall naming is clear."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The main theorem lacks a docstring explaining its statement and mathematical significance, which is required for public-facing theorems per the rubric."
+    "reason": "Only the top-level theorem has a docstring. Private lemmas lack comments explaining their purpose or the intricate combinatorial/topological steps, reducing readability."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "The proof is concise (single `simpa only` step), robust, and delegates the core reasoning to a reusable helper lemma without brittle rewrite chains."
+    "verdict": "adequate",
+    "reason": "The proof is well-decomposed into focused lemmas and uses appropriate tactics. Some lemmas (especially `dense_approxReturn`) are long and dense, but the overall architecture is maintainable."
   },
   "overall": {
     "verdict": "adequate",
-    "reason": "Good naming and proof quality, but missing documentation for a main theorem, and uncertainty about potential duplication of the helper lemma contents."
+    "reason": "A complete and structured formalization that effectively uses library results, hampered mainly by missing documentation and some overly dense proof sections."
   },
-  "summary": "Clean, concise proof with good structure but missing theorem documentation."
+  "summary": "A solid but minimally documented formalization of Furstenberg recurrence, with good lemma decomposition but room for more exposition.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6adcd484d802ca9fb3bd872444b3b7e24d3e7a49f77ec58322efd84f94a3d7f4",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

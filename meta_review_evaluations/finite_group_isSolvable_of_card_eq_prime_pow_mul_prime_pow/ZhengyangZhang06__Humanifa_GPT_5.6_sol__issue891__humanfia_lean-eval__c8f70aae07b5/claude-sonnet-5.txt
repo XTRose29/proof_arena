@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The proof consists of a single `apply` to the pre-existing `BurnsideCharacter.isSolvable_of_card_dvd_prime_pow_mul_prime_pow` followed by a `rw`, so it genuinely reuses the underlying lemma rather than re-deriving it; the only addition is specializing the divisibility hypothesis to an equality, which is a defensible top-level statement rather than a redundant wrapper."
+    "verdict": "strong",
+    "reason": "The submission makes heavy, well-targeted use of Mathlib lemmas (class equation, Sylow theory, Maschke, charpoly/eigenvalue machinery, cyclotomic fields, number field embeddings) and builds a coherent chain of local helper lemmas (classSum, averagingIdempotent, block decompositions) that are reused across the final theorem rather than being duplicated inline."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The `finite_group_` prefix restates a hypothesis/typeclass ([Fintype G]) rather than describing the conclusion, which is non-standard; Mathlib names such results starting from the conclusion (e.g. `isSolvable_of_card_eq_...`) without echoing the ambient typeclass in the name."
+    "verdict": "adequate",
+    "reason": "Most helper names (classSum, averagingIdempotent, blockRepresentation, exists_unique_trivial_block) are descriptive and consistent, though some names are extremely long and descriptive almost to the point of encoding the full statement (e.g. end_eq_algebraMap_of_pow_eq_one_of_norm_trace_div_finrank_eq_one, block_is_one_dimensional_and_trivial_of_scalar_at_nonidentity), which is verbose but still readable."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "There is no module docstring explaining the file's purpose and no docstring on the theorem itself, despite it being the main exported result of the file."
+    "reason": "There are no doc comments or explanatory prose anywhere in either file; the mathematical strategy (Burnside's theorem via characters) is left entirely implicit and must be inferred from theorem names and proof steps."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is short, uses direct `apply`/`rw` rather than brittle lemma chains or unjustified `change`/`show`, and clearly delegates to the underlying lemma."
+    "reason": "The proof is decomposed into many well-scoped lemmas building a nontrivial argument (character lift, block decomposition of the group algebra, trace/integrality arguments, Sylow-based class size argument, induction on subgroup/quotient order), with calc blocks and explicit intermediate steps that aid robustness and maintainability; the top-level entry theorem is a thin, appropriate forwarding wrapper."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The proof itself is clean and appropriately reuses existing machinery, but the theorem lacks documentation and its name includes a non-conclusion-based prefix inconsistent with Mathlib naming conventions."
+    "verdict": "strong",
+    "reason": "Substantial, carefully structured mathematical development with good library reuse and sound decomposition into reusable lemmas; the main weakness is the complete absence of explanatory comments/documentation."
   },
-  "summary": "A concise, well-reused proof let down by missing docstrings and a hypothesis-echoing name prefix."
+  "summary": "A substantial, well-decomposed formalization with strong reuse of Mathlib and local lemmas, let down mainly by a total lack of documentation/comments explaining the overall strategy.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "a3397ee0fef0f74d55a6189a31f49c470994d4a9e09230520f1f481459ca0edf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

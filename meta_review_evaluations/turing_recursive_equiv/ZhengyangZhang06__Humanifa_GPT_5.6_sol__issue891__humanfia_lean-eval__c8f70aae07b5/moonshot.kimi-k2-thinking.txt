@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The equivalence between Turing computability and general computability is a standard result that likely exists in Mathlib; the trivial proof structure suggests this is unnecessary duplication."
+    "verdict": "strong",
+    "reason": "The code leverages Mathlib’s primrec, TM2, and computability libraries extensively, defining only local abstractions needed for the simulation."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "Uses outdated terminology 'recursive' instead of standard 'computable'; name does not follow Mathlib's conclusion-first convention."
+    "verdict": "adequate",
+    "reason": "Names like decodeStack, packedStep, and runStmt are clear; some internal abbreviations (RawΓ, RawK) are terse but consistent."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "Public theorem lacks a docstring explaining the result and its context."
+    "reason": "Only one comment appears across all files; most definitions and lemmas lack doc strings, making the code hard to follow."
   },
   "proof_quality": {
-    "verdict": "strong",
-    "reason": "Proof is concise and robust, using direct tactics without brittle chains or undocumented defeq."
+    "verdict": "adequate",
+    "reason": "Proofs are split into many small lemmas, but some are lengthy and repetitive, relying heavily on simp, rcases, and by_cases."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "Naming and documentation issues, plus likely duplication of standard Mathlib results."
+    "verdict": "adequate",
+    "reason": "A complete solution that connects computability and TM2 computability with solid library reuse, but limited documentation and some repetitive proof patterns reduce maintainability."
   },
-  "summary": "Nonstandard naming and missing documentation; appears to duplicate existing Mathlib material."
+  "summary": "A full solution linking computability and TM2 computability, hampered by sparse documentation.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "bf6385632bba5b8d2239f8d6f17e7d5f33f6c7421c2f19b94748bced0de8667b",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

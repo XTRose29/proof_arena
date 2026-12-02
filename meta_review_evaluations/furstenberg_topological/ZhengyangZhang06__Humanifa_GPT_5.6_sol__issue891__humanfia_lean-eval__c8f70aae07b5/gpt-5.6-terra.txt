@@ -1,23 +1,28 @@
 {
   "reuse": {
     "verdict": "strong",
-    "reason": "The theorem directly reuses `Helpers.exists_multiply_recurrent_of_continuous` and supplies the homeomorphism's continuity via `T.continuous`, rather than reproving recurrence."
+    "reason": "The submission uses existing topological, compactness, continuity, iteration, and combinatorial lemmas rather than reproving their infrastructure. It also factors the argument into local helpers for minimal invariant sets, dense restricted orbits, and approximate returns."
   },
   "naming": {
     "verdict": "strong",
-    "reason": "The name `furstenberg_topological_recurrence` describes the recurrence conclusion and does not overstate the existential theorem."
+    "reason": "Author-defined helper names such as `exists_minimal_closed_invariant`, `denseRange_restrict_iterate`, and `dense_approxReturn` clearly describe their roles. Local names such as `orbit`, `hclosure_eq`, `hcover`, and `hiter` track the proof structure consistently."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The substantive public theorem has no docstring, and the shown file has no module docstring explaining the result or its role."
+    "verdict": "adequate",
+    "reason": "The exported helper theorem has a concise docstring stating its result, while the entry theorem is self-descriptive. The substantial private proof components have no explanatory comments, so the proof's high-level strategy must mostly be inferred from code."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is a short, explicit reuse proof; `simpa only [IsMultiplyRecurrent]` makes the required unfolding visible and avoids a brittle rewrite chain."
+    "reason": "The proof is decomposed into focused private lemmas and the public theorem cleanly combines the minimal invariant subset argument with the dense-orbit recurrence argument. Intermediate facts are explicitly named and the final benchmark-facing theorem is a thin, readable forwarding proof."
   },
   "overall": {
-    "verdict": "adequate",
-    "reason": "The implementation is concise and effectively reuses the available helper, but documentation is missing for the public result and module."
+    "verdict": "strong",
+    "reason": "Visible code shows a well-structured solution with useful abstractions, clear naming, and substantial reuse of available theorem-level tools. Documentation is lighter than the proof complexity warrants but does not obscure the module interface."
   },
-  "summary": "A clean wrapper around an existing continuity-based recurrence result, needing documentation."
+  "summary": "A strongly structured Lean submission whose main opportunity is more commentary on the long internal recurrence construction.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6adcd484d802ca9fb3bd872444b3b7e24d3e7a49f77ec58322efd84f94a3d7f4",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "needs_work",
-    "reason": "The theorem is a thin specialization of `Helpers.exists_multiply_recurrent_of_continuous`: its proof only supplies `T.continuous` and unfolds `IsMultiplyRecurrent`. The existing helper can be used directly whenever the homeomorphism is viewed as its underlying continuous map, so the added public wrapper should be justified by a distinct API need."
+    "verdict": "strong",
+    "reason": "The submission builds on standard topology, compactness, iteration, and combinatorics lemmas rather than reproving them, while introducing focused local helpers for the minimal invariant set and return-set argument."
   },
   "naming": {
-    "verdict": "adequate",
-    "reason": "The name identifies the topological recurrence result and the conclusion establishes existence of a multiply recurrent point. No new notation is introduced."
+    "verdict": "strong",
+    "reason": "Author-defined helper names such as `exists_minimal_closed_invariant`, `denseRange_restrict_iterate`, and `dense_approxReturn` clearly describe their roles and are used consistently."
   },
   "documentation": {
-    "verdict": "needs_work",
-    "reason": "The public theorem `furstenberg_topological_recurrence` has no docstring, and the supplied file content has no module docstring describing the material."
+    "verdict": "adequate",
+    "reason": "The exported helper theorem has a concise docstring stating its result. The substantial private proof components are not separately documented, though their names provide useful guidance."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is short and directly reuses the continuous-map result, with an explicit `simpa only [IsMultiplyRecurrent]` to align the conclusion."
+    "reason": "The proof is decomposed into narrowly scoped private lemmas, with the entry theorem remaining a thin interface wrapper. Intermediate facts are named and the longer arguments use explicit local definitions and structured derivations rather than a monolithic tactic block."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "The implementation is concise, but it introduces an undocumented public thin wrapper around an existing helper without visible additional API value."
+    "verdict": "strong",
+    "reason": "The visible submission presents a well-structured implementation with appropriate library reuse, clear helper boundaries, and a concise forwarding entry point; documentation is the only comparatively limited area."
   },
-  "summary": "Concise reuse is good, but document the public result and justify or remove the near-wrapper."
+  "summary": "A strong, modular Lean submission with clear local abstractions and appropriate reuse, though private proof stages could use more explanatory comments.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "6adcd484d802ca9fb3bd872444b3b7e24d3e7a49f77ec58322efd84f94a3d7f4",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }

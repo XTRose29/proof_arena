@@ -1,23 +1,28 @@
 {
   "reuse": {
-    "verdict": "adequate",
-    "reason": "The code correctly identifies and uses the more general theorem `BurnsideCharacter.isSolvable_of_card_dvd_prime_pow_mul_prime_pow` to prove this exact equality version."
+    "verdict": "strong",
+    "reason": "The submission expertly leverages Mathlib's existing libraries for group representation theory, algebraic closures, and cyclotomic fields. Local abstractions like `classSum` and `blockMatrixRepresentation` are effectively introduced to manage complexity."
   },
   "naming": {
-    "verdict": "needs_work",
-    "reason": "The name `finite_group_isSolvable_of_card_eq_prime_pow_mul_prime_pow` includes the redundant prefix `finite_group_` and mixes snake_case with camelCase. It should be simplified to `isSolvable_of_card_eq_prime_pow_mul_prime_pow` following standard Mathlib conventions."
+    "verdict": "strong",
+    "reason": "Theorem and definition names are consistently descriptive and adhere well to Lean community standards (e.g., `block_trace_eq_zero_or_eq_scalar_of_coprime`)."
   },
   "documentation": {
     "verdict": "needs_work",
-    "reason": "The file lacks a module docstring, and the public theorem is entirely undocumented."
+    "reason": "The submission entirely lacks docstrings and inline comments, which makes navigating this deeply involved, highly non-trivial proof difficult."
   },
   "proof_quality": {
     "verdict": "strong",
-    "reason": "The proof is concise, robust, and cleanly leverages the general `dvd` theorem to close the goal via rewriting."
+    "reason": "The proof is robustly and logically decomposed. The author successfully factors out the reduction to simple groups, integrality of characters, and block trace relations into well-scoped helper lemmas."
   },
   "overall": {
-    "verdict": "needs_work",
-    "reason": "While the proof is solid, the lack of documentation and non-standard naming require changes before approval."
+    "verdict": "strong",
+    "reason": "This is a mathematically impressive and architecturally excellent formalization of a deep result. The lack of documentation is the only notable flaw in an otherwise outstanding submission."
   },
-  "summary": "Fix naming conventions by removing redundant prefixes and add required module and theorem documentation."
+  "summary": "An exceptionally well-structured and cleanly decomposed proof of Burnside's theorem, missing only explanatory documentation to guide the reader.",
+  "_provenance": {
+    "policy_version": "complete-submission-v1",
+    "source_sha256": "a3397ee0fef0f74d55a6189a31f49c470994d4a9e09230520f1f481459ca0edf",
+    "rubric_sha256": "58f76527edb979f4060c4d29e5e971d3792929b1ada5e95bcac057a5fb6b7962"
+  }
 }
